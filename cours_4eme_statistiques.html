@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cours de Mathématiques — Statistiques — 4ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   DESIGN SYSTEM — Statistiques 4ème
+══════════════════════════════════════════════ */
+:root {
+  --bg:#09090f; --s1:#0f1019; --s2:#141522; --border:#1f2138;
+  --txt:#eceef8; --muted:#5c6180; --soft:#9095b8;
+  --lime:#a8ff6e; --lime-d:rgba(168,255,110,0.08); --lime-b:rgba(168,255,110,0.18);
+  --sky:#5eb8ff;  --sky-d:rgba(94,184,255,0.08);   --sky-b:rgba(94,184,255,0.2);
+  --amber:#ffbe3d;--amber-d:rgba(255,190,61,0.08); --amber-b:rgba(255,190,61,0.2);
+  --rose:#ff6b8a; --rose-d:rgba(255,107,138,0.08); --rose-b:rgba(255,107,138,0.2);
+  --violet:#a07dff;--violet-d:rgba(160,125,255,0.08);--violet-b:rgba(160,125,255,0.2);
+  --teal:#3fffd2; --teal-d:rgba(63,255,210,0.08);  --teal-b:rgba(63,255,210,0.2);
+  --orange:#ff8c42;--orange-d:rgba(255,140,66,0.08);--orange-b:rgba(255,140,66,0.2);
+}
+body.light {
+  --bg:#ffffff; --s1:#ffffff; --s2:#f7f8fc; --border:#e5e7f0;
+  --txt:#111118; --muted:#6b7094; --soft:#3a3f62;
+  --lime:#3d8a00;--lime-d:rgba(61,138,0,0.07);--lime-b:rgba(61,138,0,0.18);
+  --sky:#1565c0;--sky-d:rgba(21,101,192,0.07);--sky-b:rgba(21,101,192,0.18);
+  --amber:#b06000;--amber-d:rgba(176,96,0,0.07);--amber-b:rgba(176,96,0,0.18);
+  --rose:#b01040;--rose-d:rgba(176,16,64,0.07);--rose-b:rgba(176,16,64,0.18);
+  --violet:#5533bb;--violet-d:rgba(85,51,187,0.07);--violet-b:rgba(85,51,187,0.18);
+  --teal:#006b50;--teal-d:rgba(0,107,80,0.07);--teal-b:rgba(0,107,80,0.18);
+  --orange:#b04800;--orange-d:rgba(176,72,0,0.07);--orange-b:rgba(176,72,0,0.18);
+}
+body.light {
+  background-image: none;
+  box-shadow: none;
+}
+body.light .hero {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7f0;
+}
+body.light .hero::before { display:none; }
+body.light .sidebar { box-shadow: 1px 0 0 #e5e7f0; }
+body.light .sort-val { background:#f7f8fc; }
+body.light .calc-box { background:#f7f8fc; }
+body.light .qblk { background:#f7f8fc; }
+body,body * { transition:background-color .3s ease,border-color .3s ease,color .25s ease; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body {
+  background:var(--bg); color:var(--txt);
+  font-family:'Plus Jakarta Sans',sans-serif; min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 70% 40% at 85% 5%, rgba(160,125,255,.03) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 5% 95%, rgba(255,190,61,.03) 0%,transparent 60%);
+}
+
+/* ─── PROF BANNER ─── */
+.prof-banner {
+  background:linear-gradient(90deg,#a07dff 0%,#6440cc 100%);
+  color:#fff; text-align:center; padding:10px 20px;
+  font-size:14px; font-weight:700; letter-spacing:.5px;
+  position:relative; z-index:200;
+}
+.prof-banner span{opacity:.75;font-weight:400;margin-left:8px;font-size:12px;}
+body.light .prof-banner{background:linear-gradient(90deg,#6440cc 0%,#4a2fb0 100%);}
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  position:fixed;left:0;top:0;bottom:0;width:220px;
+  background:var(--s1);border-right:1px solid var(--border);
+  padding:28px 0;z-index:100;overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);}
+.logo{padding:0 20px 22px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.logo-eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:6px;}
+.logo-title{font-family:'Instrument Serif',serif;font-size:20px;color:var(--txt);line-height:1.15;}
+.logo-level{font-size:11px;color:var(--muted);margin-top:3px;}
+.nav-group{margin-bottom:6px;}
+.nav-label{font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:0 20px;margin-bottom:4px;display:block;}
+.nlink{display:flex;align-items:center;gap:9px;padding:7px 20px;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;transition:all .15s;border-left:2px solid transparent;}
+.nlink:hover,.nlink.on{color:var(--txt);border-left-color:var(--violet);background:rgba(160,125,255,.04);}
+.nd{width:5px;height:5px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .15s;}
+.nlink:hover .nd,.nlink.on .nd{background:var(--violet);}
+.theme-toggle{display:flex;align-items:center;justify-content:space-between;margin:16px 20px 0;padding:8px 12px;border-radius:8px;background:var(--s2);border:1px solid var(--border);cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;user-select:none;}
+.theme-toggle:hover{border-color:var(--violet);color:var(--violet);}
+.toggle-track{width:34px;height:18px;border-radius:9px;background:var(--border);position:relative;flex-shrink:0;}
+.toggle-track.on{background:var(--violet);}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s;}
+.toggle-track.on .toggle-thumb{transform:translateX(16px);}
+.g-sidebar-hud{margin:12px 20px 0;padding:10px 12px;border-radius:8px;background:var(--s2);border:1px solid var(--border);}
+.g-sidebar-xp-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;}
+.g-sidebar-xp-val{font-family:'DM Mono';color:var(--violet);font-weight:700;}
+.g-sidebar-track{height:4px;border-radius:2px;background:var(--border);overflow:hidden;}
+.g-sidebar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--sky));transition:width .5s ease;}
+
+/* ─── MAIN ─── */
+.main{margin-left:220px;}
+
+/* ─── HERO ─── */
+.hero {
+  padding:72px 60px 56px;border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#0c090f 0%,var(--bg) 100%);
+}
+.hero::before {
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0px,transparent 1px,transparent 64px,rgba(255,255,255,.012) 65px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0px,transparent 1px,transparent 64px,rgba(255,255,255,.012) 65px);
+  pointer-events:none;
+}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--violet-d);border:1px solid var(--violet-b);color:var(--violet);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:6px;margin-bottom:22px;}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--violet);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero h1{font-family:'Instrument Serif',serif;font-size:58px;line-height:1.0;color:var(--txt);margin-bottom:16px;position:relative;z-index:1;}
+.hero h1 em{color:var(--violet);font-style:italic;}
+.hero-desc{font-size:15.5px;color:var(--soft);max-width:520px;line-height:1.65;margin-bottom:30px;}
+.hero-desc strong{color:var(--txt);font-weight:600;}
+.obj-row{display:flex;gap:8px;flex-wrap:wrap;}
+.obj-chip{padding:6px 13px;border-radius:6px;background:var(--s2);border:1px solid var(--border);font-size:12px;font-weight:500;color:var(--soft);display:flex;align-items:center;gap:6px;}
+.hero-deco{position:absolute;right:56px;top:50%;transform:translateY(-50%);font-family:'Instrument Serif',serif;font-style:italic;font-size:130px;color:rgba(160,125,255,.04);user-select:none;pointer-events:none;line-height:1;}
+
+/* ─── CONTENT ─── */
+.content{padding:52px 60px 100px;max-width:920px;}
+.section{margin-bottom:60px;}
+.sec-hdr{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.sec-n{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--violet);background:var(--violet-d);border:1px solid var(--violet-b);padding:3px 8px;border-radius:5px;margin-top:5px;white-space:nowrap;}
+.sec-title{font-family:'Instrument Serif',serif;font-size:28px;color:var(--txt);line-height:1.15;}
+.sec-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+p{font-size:15px;line-height:1.75;margin-bottom:10px;}
+
+/* ─── CARDS ─── */
+.card{border-radius:10px;padding:18px 22px;margin:14px 0;border:1px solid;}
+.card::before{display:block;font-size:8.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;}
+.cdef{background:var(--sky-d);border-color:var(--sky-b);}.cdef::before{content:'DÉFINITION';color:var(--sky);}
+.cmet{background:var(--violet-d);border-color:var(--violet-b);}.cmet::before{content:'MÉTHODE';color:var(--violet);}
+.cex{background:var(--teal-d);border-color:var(--teal-b);}.cex::before{content:'EXEMPLE';color:var(--teal);}
+.cwarn{background:var(--rose-d);border-color:var(--rose-b);}.cwarn::before{content:'ATTENTION';color:var(--rose);}
+.ctip{background:var(--amber-d);border-color:var(--amber-b);}.ctip::before{content:'ASTUCE';color:var(--amber);}
+.clife{background:var(--lime-d);border-color:var(--lime-b);}.clife::before{content:'VIE RÉELLE';color:var(--lime);}
+
+/* ─── TABLE ─── */
+.stat-table{border-collapse:collapse;width:100%;border-radius:10px;overflow:hidden;margin:14px 0;font-size:13px;}
+.stat-table th{background:var(--s2);border:1px solid var(--border);padding:9px 14px;text-align:center;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.stat-table td{border:1px solid var(--border);padding:9px 14px;text-align:center;background:var(--s1);color:var(--txt);}
+.stat-table td.hi{color:var(--teal);font-weight:700;background:var(--teal-d);}
+.stat-table td.hi2{color:var(--violet);font-weight:700;background:var(--violet-d);}
+.stat-table td.hi3{color:var(--amber);font-weight:700;background:var(--amber-d);}
+.stat-table td.median-cell{color:var(--orange);font-weight:800;background:var(--orange-d);border:2px solid var(--orange-b);font-size:16px;}
+.stat-table tr.total td{background:var(--s2);font-weight:700;color:var(--txt);}
+
+/* ─── STEPS ─── */
+.steps{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin:12px 0;font-family:'DM Mono',monospace;font-size:13.5px;}
+.sr{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);align-items:baseline;}
+.sr:last-child{border-bottom:none;}
+.slbl{color:var(--muted);font-size:10.5px;padding-top:2px;}
+.seq .h{color:var(--violet);font-weight:500;}
+.seq .ok{color:var(--teal);}
+
+/* ─── QUIZ ─── */
+.qblk{background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:16px 20px;margin-bottom:12px;}
+.qtext{font-size:14px;margin-bottom:12px;font-weight:500;line-height:1.5;}
+.qopts{display:flex;gap:8px;flex-wrap:wrap;}
+.qopt{padding:7px 16px;border-radius:7px;background:var(--s1);border:1px solid var(--border);color:var(--txt);font-family:'DM Mono';font-size:13px;cursor:pointer;transition:all .15s;}
+.qopt:hover{border-color:var(--violet);color:var(--violet);}
+.qopt.sel{border-color:var(--violet);background:var(--violet-d);color:var(--violet);}
+.qopt.good{border-color:var(--teal);background:var(--teal-d);color:var(--teal);}
+.qopt.bad{border-color:var(--rose);background:var(--rose-d);color:var(--rose);}
+.qopt:disabled{cursor:not-allowed;}
+.qsubmit{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 28px;border-radius:8px;background:var(--violet);border:none;color:#fff;font-family:'Plus Jakarta Sans';font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:opacity .2s;}
+.qsubmit:hover{opacity:.88;}
+.qsubmit:disabled{opacity:.35;cursor:not-allowed;}
+.qresult{display:none;margin-top:16px;padding:22px;border-radius:10px;text-align:center;}
+.qresult.on{display:block;animation:fu .3s ease;}
+.rscore{font-family:'Instrument Serif';font-size:60px;line-height:1;margin-bottom:8px;}
+.rbar{height:5px;border-radius:3px;background:var(--border);margin:14px 0;overflow:hidden;}
+.rbarfill{height:100%;border-radius:3px;transition:width .8s ease;}
+.rmsg{font-size:14px;color:var(--soft);}
+
+/* ─── EXERCISE BLOCKS ─── */
+.exblk{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:18px 0;}
+.exhdr{display:flex;align-items:center;justify-content:space-between;padding:13px 22px;border-bottom:1px solid var(--border);background:var(--s2);}
+.extitle{font-size:14px;font-weight:700;color:var(--txt);}
+.badge{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;}
+.beasy{background:var(--teal-d);color:var(--teal);border:1px solid var(--teal-b);}
+.bmid{background:var(--amber-d);color:var(--amber);border:1px solid var(--amber-b);}
+.bhard{background:var(--rose-d);color:var(--rose);border:1px solid var(--rose-b);}
+.exbody{padding:18px 22px;}
+.corrBtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 14px;border-radius:7px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'Plus Jakarta Sans';font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .2s;}
+.corrBtn:hover{border-color:var(--violet);color:var(--violet);}
+.corrPanel{display:none;margin-top:12px;padding:14px 18px;background:var(--violet-d);border:1px solid var(--violet-b);border-radius:8px;font-family:'DM Mono';font-size:13px;line-height:2;}
+.corrPanel.on{display:block;animation:fu .2s ease;}
+
+/* ─── INTERACTIVE CALC ─── */
+.calc-box{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:22px;margin:16px 0;}
+.calc-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.calc-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.calc-input{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--txt);font-family:'DM Mono';font-size:14px;width:80px;text-align:center;transition:border-color .2s;}
+.calc-input:focus{outline:none;border-color:var(--violet);}
+.calc-btn{padding:9px 20px;border-radius:8px;background:var(--violet);border:none;color:#fff;font-family:'Plus Jakarta Sans';font-size:13px;font-weight:800;cursor:pointer;transition:opacity .2s;}
+.calc-btn:hover{opacity:.85;}
+.calc-result{font-family:'DM Mono';font-size:18px;font-weight:700;color:var(--teal);background:var(--teal-d);border:1px solid var(--teal-b);border-radius:8px;padding:10px 18px;display:inline-block;margin-top:10px;min-width:120px;text-align:center;}
+.calc-steps-display{margin-top:14px;padding:14px;background:var(--s1);border-radius:8px;border:1px solid var(--border);font-family:'DM Mono';font-size:13px;line-height:2;display:none;}
+.calc-steps-display.on{display:block;animation:fu .3s ease;}
+
+/* ─── MEDIAN SORT ANIMATION ─── */
+.sort-container{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:20px;background:var(--s2);border:1px solid var(--border);border-radius:12px;margin:16px 0;min-height:80px;}
+.sort-val{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--s1);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--txt);
+  transition:all .5s cubic-bezier(.4,0,.2,1);cursor:default;
+  position:relative;
+}
+.sort-val.sorted{border-color:var(--sky);color:var(--sky);background:var(--sky-d);}
+.sort-val.median{border-color:var(--orange);color:var(--orange);background:var(--orange-d);transform:scale(1.2);box-shadow:0 0 20px rgba(255,140,66,.35);}
+.sort-val.median::after{content:'MÉDIANE';position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:700;letter-spacing:1px;color:var(--orange);white-space:nowrap;}
+.sort-btn{padding:8px 18px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans';font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:all .2s;}
+.sort-btn:hover{border-color:var(--violet);color:var(--violet);}
+.sort-btn.primary{background:var(--violet);border-color:var(--violet);color:#fff;}
+.sort-btn.primary:hover{opacity:.85;}
+
+/* ─── PIE CHART ─── */
+.pie-main-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin:20px 0;background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:28px;}
+@media(max-width:640px){.pie-main-grid{grid-template-columns:1fr;}}
+.pie-svg-wrap{position:relative;width:240px;height:240px;margin:0 auto;cursor:pointer;flex-shrink:0;}
+.pie-svg-wrap svg{width:100%;height:100%;filter:drop-shadow(0 4px 18px rgba(0,0,0,.25));}
+.pie-donut-hole{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;background:var(--s1);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;border:2px solid var(--border);}
+.pie-donut-pct{font-family:'DM Mono';font-size:16px;font-weight:700;color:var(--txt);line-height:1;}
+.pie-donut-lbl{font-size:9px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.2;}
+.pie-legend{display:flex;flex-direction:column;gap:10px;}
+.pie-leg-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:all .2s;}
+.pie-leg-item:hover{background:var(--s1);border-color:var(--border);}
+.pie-leg-item.active{background:var(--s1);border-color:var(--border);}
+.pie-leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;}
+.pie-leg-name{font-size:13px;font-weight:600;color:var(--txt);flex:1;}
+.pie-leg-pct{font-family:'DM Mono';font-size:12px;color:var(--muted);}
+.pie-leg-count{font-family:'DM Mono';font-size:11px;color:var(--soft);margin-left:4px;}
+.pie-angle-col{font-family:'DM Mono';font-size:11px;color:var(--amber);}
+.pie-data-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;border-radius:10px;overflow:hidden;}
+.pie-data-table th{background:var(--s2);border:1px solid var(--border);padding:9px 14px;text-align:center;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.pie-data-table td{border:1px solid var(--border);padding:9px 14px;text-align:center;background:var(--s1);color:var(--txt);}
+.pie-data-table tr.pie-total td{background:var(--s2);font-weight:700;}
+.pie-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.pie-tab{padding:7px 16px;border-radius:7px;background:var(--s2);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.pie-tab:hover{border-color:var(--violet);color:var(--violet);}
+.pie-tab.active{background:var(--violet-d);border-color:var(--violet-b);color:var(--violet);}
+
+/* ─── INPUT EXERCISE ─── */
+.input-ex{display:flex;align-items:center;gap:8px;margin:6px 0;}
+.input-ex input{background:var(--s1);border:1px solid var(--border);border-radius:7px;padding:7px 12px;color:var(--txt);font-family:'DM Mono';font-size:14px;width:90px;text-align:center;transition:border-color .2s;}
+.input-ex input:focus{outline:none;border-color:var(--violet);}
+.input-ex input.ok{border-color:var(--teal);background:var(--teal-d);color:var(--teal);}
+.input-ex input.ko{border-color:var(--rose);background:var(--rose-d);color:var(--rose);}
+
+/* ─── HUD ─── */
+#gHUD{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);
+  width:200px;background:var(--s1);border:1px solid var(--border);
+  border-right:none;border-radius:14px 0 0 14px;padding:16px;
+  z-index:150;transition:transform .3s ease;
+}
+#gHUD.hud-hidden{transform:translateY(-50%) translateX(200px);}
+#gHUD-toggle{
+  position:fixed;right:200px;top:50%;transform:translateY(-50%);
+  width:22px;height:44px;background:var(--s1);border:1px solid var(--border);
+  border-right:none;border-radius:8px 0 0 8px;cursor:pointer;
+  color:var(--muted);font-size:10px;z-index:151;
+  display:flex;align-items:center;justify-content:center;
+  transition:right .3s ease;
+}
+#gHUD-toggle.hud-hidden{right:0;}
+#gHUD-toggle:hover{color:var(--violet);}
+.hud-title{font-size:8.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.hud-level-badge{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.hud-level-icon{width:32px;height:32px;border-radius:8px;background:var(--violet-d);border:1px solid var(--violet-b);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.hud-level-name{font-size:12px;font-weight:700;color:var(--txt);line-height:1;}
+.hud-level-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+.hud-xp-label{display:flex;justify-content:space-between;margin-bottom:4px;}
+.hud-xp-label span{font-size:10px;color:var(--muted);}
+.hud-xp-label strong{font-size:10px;color:var(--violet);}
+.hud-xp-track{height:6px;border-radius:3px;background:var(--s2);border:1px solid var(--border);overflow:hidden;margin-bottom:10px;}
+.hud-xp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--violet) 0%,var(--sky) 100%);transition:width .6s cubic-bezier(.4,0,.2,1);}
+.hud-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.hud-badge-slot{width:30px;height:30px;border-radius:8px;background:var(--s2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;filter:grayscale(1);opacity:.35;transition:all .3s;cursor:default;position:relative;}
+.hud-badge-slot.unlocked{filter:none;opacity:1;border-color:var(--violet-b);background:var(--violet-d);box-shadow:0 0 8px rgba(160,125,255,.3);}
+
+/* ─── CHALLENGE ─── */
+.g-challenge{background:var(--s2);border:1px solid var(--amber-b);border-radius:10px;padding:16px 20px;margin:18px 0;position:relative;overflow:hidden;}
+.g-challenge::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--amber);}
+.g-challenge-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.g-challenge-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber);background:var(--amber-d);border:1px solid var(--amber-b);padding:3px 8px;border-radius:4px;}
+.g-challenge-q{font-size:14px;font-weight:600;margin-bottom:12px;color:var(--txt);}
+.g-challenge-opts{display:flex;gap:8px;flex-wrap:wrap;}
+.g-copt{padding:7px 16px;border-radius:7px;background:var(--s1);border:1.5px solid var(--border);color:var(--txt);font-family:'DM Mono';font-size:13px;cursor:pointer;transition:all .15s;}
+.g-copt:hover{border-color:var(--amber);color:var(--amber);}
+.g-copt.gc-ok{border-color:var(--teal);background:var(--teal-d);color:var(--teal);}
+.g-copt.gc-ko{border-color:var(--rose);background:var(--rose-d);color:var(--rose);}
+.g-copt:disabled{cursor:not-allowed;opacity:.7;}
+.g-challenge-fb{margin-top:10px;font-size:13px;font-weight:600;display:none;line-height:1.5;}
+.g-challenge-fb.show{display:block;animation:fu .2s ease;}
+.g-xp-reward{display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono';font-size:11px;font-weight:700;color:var(--violet);margin-top:6px;}
+.g-objective{display:inline-flex;align-items:center;gap:8px;background:var(--lime-d);border:1px solid var(--lime-b);color:var(--lime);font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;margin-bottom:16px;}
+.g-objective::before{content:'🎯';font-size:13px;}
+
+/* ─── TOAST ─── */
+#gToastContainer{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:500;pointer-events:none;}
+.g-toast{background:var(--s1);border:1px solid var(--border);border-radius:24px;padding:10px 20px;font-family:'DM Mono';font-size:13px;font-weight:500;color:var(--txt);box-shadow:0 4px 24px rgba(0,0,0,.3);animation:toastIn .3s ease,toastOut .4s ease 2.4s forwards;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.g-toast.toast-xp{border-color:var(--violet-b);color:var(--violet);}
+.g-toast.toast-ok{border-color:var(--teal-b);color:var(--teal);}
+.g-toast.toast-ko{border-color:var(--rose-b);color:var(--rose);}
+.g-toast.toast-badge{border-color:var(--amber-b);color:var(--amber);}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fu{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── XP POPUP ─── */
+.g-xp-pop{position:fixed;font-family:'DM Mono';font-size:14px;font-weight:700;color:var(--violet);pointer-events:none;z-index:600;animation:xpFloat 1.4s ease forwards;}
+@keyframes xpFloat{0%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-30px) scale(1.15)}100%{opacity:0;transform:translateY(-55px) scale(.9)}}
+
+/* ─── CONFETTI CANVAS ─── */
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:900;display:none;}
+
+/* ─── SUCCESS OVERLAY — ARCADE WOW ─── */
+#successOverlay{display:none;position:fixed;inset:0;z-index:850;align-items:center;justify-content:center;pointer-events:none;}
+#successOverlay.show{display:flex;}
+
+#wowCard{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  pointer-events:none;
+}
+.wow-ring{
+  position:absolute;inset:-60px;border-radius:50%;border:3px solid var(--violet);
+  opacity:0;transform:scale(.4);
+  animation:wowRing 1s ease forwards;
+}
+.wow-ring2{
+  position:absolute;inset:-100px;border-radius:50%;border:2px solid var(--sky);
+  opacity:0;transform:scale(.3);
+  animation:wowRing 1s ease .15s forwards;
+}
+@keyframes wowRing{
+  0%{opacity:.8;transform:scale(.4);}
+  100%{opacity:0;transform:scale(1.6);}
+}
+.wow-glow{
+  position:absolute;inset:-40px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(160,125,255,.35),transparent 70%);
+  animation:wowGlow 1.8s ease infinite alternate;
+}
+@keyframes wowGlow{0%{opacity:.5;transform:scale(.9);}100%{opacity:1;transform:scale(1.1);}}
+
+.wow-icon{
+  font-size:72px;line-height:1;
+  animation:wowIcon .5s cubic-bezier(.4,0,.2,1) forwards;
+  filter:drop-shadow(0 0 24px rgba(160,125,255,.8));
+}
+@keyframes wowIcon{
+  0%{transform:scale(0) rotate(-20deg);opacity:0;}
+  60%{transform:scale(1.2) rotate(5deg);}
+  100%{transform:scale(1) rotate(0deg);opacity:1;}
+}
+.wow-text{
+  font-family:'Instrument Serif',serif;
+  font-size:56px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#a07dff,#5eb8ff,#3fffd2);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  text-shadow:none;
+  animation:wowText .55s cubic-bezier(.4,0,.2,1) .1s both;
+  letter-spacing:-1px;
+}
+@keyframes wowText{
+  0%{transform:scale(0) translateY(20px);opacity:0;}
+  60%{transform:scale(1.1) translateY(-4px);}
+  100%{transform:scale(1) translateY(0);opacity:1;}
+}
+.wow-sub{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;font-weight:800;color:var(--amber);
+  background:var(--amber-d);border:1px solid var(--amber-b);
+  border-radius:20px;padding:6px 20px;
+  animation:wowText .5s ease .25s both;
+  letter-spacing:.5px;
+}
+.wow-stars{
+  position:absolute;inset:0;pointer-events:none;
+}
+.wow-star{
+  position:absolute;font-size:20px;
+  animation:wowStarFly 1.2s ease forwards;
+}
+@keyframes wowStarFly{
+  0%{opacity:1;transform:scale(0) translate(0,0) rotate(0deg);}
+  100%{opacity:0;transform:scale(1) var(--star-translate) rotate(720deg);}
+}
+.wow-xp-badge{
+  font-family:'DM Mono',monospace;
+  font-size:22px;font-weight:900;
+  color:#fff;background:var(--violet);
+  border-radius:12px;padding:8px 24px;
+  box-shadow:0 0 30px rgba(160,125,255,.6),0 4px 0 rgba(80,40,160,.5);
+  animation:wowText .5s ease .35s both;
+}
+/* spotlight beams */
+.wow-spotlight{
+  position:fixed;top:0;width:120px;height:100vh;
+  background:linear-gradient(180deg,rgba(160,125,255,.12),transparent);
+  transform-origin:top center;pointer-events:none;z-index:848;
+  animation:wowBeam 1.8s ease-in-out infinite alternate;
+}
+@keyframes wowBeam{0%{opacity:.4;transform:rotate(-8deg);}100%{opacity:.8;transform:rotate(8deg);}}
+#wowSpot1{left:20%;}
+#wowSpot2{left:50%;animation-delay:.3s;background:linear-gradient(180deg,rgba(94,184,255,.1),transparent);}
+#wowSpot3{left:75%;animation-delay:.6s;background:linear-gradient(180deg,rgba(63,255,210,.1),transparent);}
+/* shake */
+@keyframes wowShake{
+  0%,100%{transform:translateX(0);}
+  20%{transform:translateX(-4px);}
+  40%{transform:translateX(4px);}
+  60%{transform:translateX(-3px);}
+  80%{transform:translateX(3px);}
+}
+.wow-shake{animation:wowShake .4s ease !important;}
+
+/* ─── END SCREEN ─── */
+#gEndScreen{display:none;position:fixed;inset:0;background:rgba(9,9,15,.95);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+#gEndScreen.show{display:flex;}
+.g-end-card{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:48px 52px;max-width:500px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.5);animation:fu .4s ease;}
+.g-end-emoji{font-size:64px;display:block;margin-bottom:16px;line-height:1;}
+.g-end-title{font-family:'Instrument Serif',serif;font-size:34px;color:var(--txt);margin-bottom:8px;line-height:1.1;}
+.g-end-title em{color:var(--violet);font-style:italic;}
+.g-end-sub{font-size:14px;color:var(--soft);margin-bottom:28px;line-height:1.6;}
+.g-end-stats{display:flex;gap:16px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;}
+.g-end-stat{padding:12px 20px;border-radius:10px;background:var(--s2);border:1px solid var(--border);text-align:center;}
+.g-end-stat-val{font-family:'DM Mono';font-size:24px;font-weight:700;color:var(--violet);}
+.g-end-stat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.g-end-badges{display:flex;gap:10px;justify-content:center;margin-bottom:24px;}
+.g-end-badge{width:44px;height:44px;border-radius:10px;background:var(--violet-d);border:1px solid var(--violet-b);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.g-end-msg{font-size:15px;font-weight:600;color:var(--teal);margin-bottom:24px;padding:14px 20px;background:var(--teal-d);border:1px solid var(--teal-b);border-radius:10px;}
+.g-end-close{padding:12px 32px;border-radius:10px;background:var(--violet);border:none;color:#fff;font-family:'Plus Jakarta Sans';font-size:14px;font-weight:800;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.g-end-close:hover{opacity:.85;}
+
+/* ─── CONTROLE BLANC ─── */
+.ctrl-container{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:20px 0;}
+.ctrl-header{padding:20px 28px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;}
+.ctrl-title{font-family:'Instrument Serif',serif;font-size:22px;color:var(--txt);}
+.ctrl-timer{font-family:'DM Mono';font-size:22px;font-weight:700;color:var(--rose);}
+.ctrl-body{padding:28px;}
+.ctrl-progress{height:4px;background:var(--border);border-radius:2px;margin-bottom:28px;overflow:hidden;}
+.ctrl-progress-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--sky));border-radius:2px;transition:width .4s ease;}
+.ctrl-q-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.ctrl-q-text{font-size:17px;font-weight:600;color:var(--txt);margin-bottom:20px;line-height:1.5;}
+.ctrl-q-opts{display:flex;flex-direction:column;gap:10px;}
+.ctrl-opt{padding:12px 18px;border-radius:9px;background:var(--s2);border:1.5px solid var(--border);color:var(--txt);font-size:14px;cursor:pointer;transition:all .15s;text-align:left;}
+.ctrl-opt:hover:not(:disabled){border-color:var(--violet);background:var(--violet-d);color:var(--violet);}
+.ctrl-opt.selected{border-color:var(--violet);background:var(--violet-d);color:var(--violet);}
+.ctrl-opt.correct{border-color:var(--teal);background:var(--teal-d);color:var(--teal);}
+.ctrl-opt.wrong{border-color:var(--rose);background:var(--rose-d);color:var(--rose);}
+.ctrl-opt:disabled{cursor:not-allowed;}
+.ctrl-nav{display:flex;gap:12px;margin-top:24px;justify-content:space-between;}
+.ctrl-btn{padding:10px 24px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans';font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.ctrl-btn:hover{border-color:var(--violet);color:var(--violet);}
+.ctrl-btn.primary{background:var(--violet);border-color:var(--violet);color:#fff;}
+.ctrl-btn.primary:hover{opacity:.85;}
+.ctrl-result{padding:28px;text-align:center;display:none;}
+.ctrl-result.on{display:block;animation:fu .4s ease;}
+.ctrl-score-big{font-family:'Instrument Serif';font-size:72px;line-height:1;margin-bottom:8px;}
+.ctrl-grade{font-size:24px;font-weight:800;margin-bottom:20px;}
+.ctrl-corr-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-radius:8px;background:var(--s2);border:1px solid var(--border);margin-bottom:10px;text-align:left;}
+.ctrl-corr-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.ctrl-corr-q{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:4px;}
+.ctrl-corr-a{font-family:'DM Mono';font-size:12px;color:var(--soft);}
+.ctrl-corr-a.ok{color:var(--teal);}
+
+/* ─── LEADERBOARD ─── */
+.lb-container{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:20px 0;}
+.lb-header{padding:16px 22px;background:var(--s2);border-bottom:1px solid var(--border);}
+.lb-title{font-family:'Instrument Serif',serif;font-size:20px;color:var(--txt);}
+.lb-podium{display:flex;gap:12px;padding:24px;justify-content:center;align-items:flex-end;flex-wrap:wrap;}
+.lb-pod{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.lb-pod-avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;border:3px solid var(--border);}
+.lb-pod-1 .lb-pod-avatar{border-color:var(--amber);background:var(--amber-d);width:60px;height:60px;}
+.lb-pod-2 .lb-pod-avatar{border-color:var(--soft);}
+.lb-pod-3 .lb-pod-avatar{border-color:var(--orange);background:var(--orange-d);}
+.lb-pod-name{font-size:12px;font-weight:700;color:var(--txt);}
+.lb-pod-xp{font-family:'DM Mono';font-size:11px;color:var(--muted);}
+.lb-pod-bar{border-radius:6px 6px 0 0;width:50px;background:var(--s2);border:1px solid var(--border);}
+.lb-pod-1 .lb-pod-bar{height:80px;background:var(--amber-d);border-color:var(--amber-b);}
+.lb-pod-2 .lb-pod-bar{height:55px;}
+.lb-pod-3 .lb-pod-bar{height:38px;background:var(--orange-d);border-color:var(--orange-b);}
+.lb-row{display:flex;align-items:center;gap:14px;padding:12px 22px;border-top:1px solid var(--border);transition:background .15s;}
+.lb-row:hover{background:var(--s2);}
+.lb-rank{font-family:'DM Mono';font-size:13px;font-weight:700;color:var(--muted);width:24px;text-align:center;}
+.lb-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--s2);border:1px solid var(--border);}
+.lb-name-col{flex:1;}
+.lb-player-name{font-size:13px;font-weight:700;color:var(--txt);}
+.lb-player-badge{font-size:10px;color:var(--muted);}
+.lb-xp-col{font-family:'DM Mono';font-size:14px;font-weight:700;color:var(--violet);}
+
+/* ─── SKINS/TROPHÉES ─── */
+.trophy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:16px 0;}
+.trophy-card{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.trophy-card:hover{border-color:var(--violet-b);transform:translateY(-2px);}
+.trophy-card.locked{opacity:.45;filter:grayscale(1);}
+.trophy-card.unlocked{border-color:var(--violet-b);background:var(--violet-d);}
+.trophy-card.legendary{border-color:var(--amber-b);background:var(--amber-d);}
+.trophy-icon{font-size:32px;display:block;margin-bottom:8px;}
+.trophy-name{font-size:12px;font-weight:700;color:var(--txt);margin-bottom:4px;}
+.trophy-rarity{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border-radius:4px;display:inline-block;}
+.rarity-common{color:var(--soft);background:var(--s1);}
+.rarity-rare{color:var(--sky);background:var(--sky-d);}
+.rarity-epic{color:var(--violet);background:var(--violet-d);}
+.rarity-legendary{color:var(--amber);background:var(--amber-d);}
+.trophy-card.legendary::before{content:'✨';position:absolute;top:6px;right:6px;font-size:12px;}
+
+/* ─── PDF BUTTONS ─── */
+.pdf-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;}
+.pdf-btn{display:flex;align-items:center;gap:9px;padding:12px 22px;border-radius:10px;background:var(--s2);border:1px solid var(--border);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;}
+.pdf-btn:hover{border-color:var(--violet);color:var(--violet);}
+.pdf-btn.primary{background:var(--violet);border-color:var(--violet);color:#fff;}
+.pdf-btn.primary:hover{opacity:.85;}
+
+/* ─── FRAC ─── */
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:0;font-family:'DM Mono';font-size:15px;vertical-align:middle;margin:0 4px;}
+.frac-num{border-bottom:1.5px solid currentColor;padding-bottom:2px;line-height:1.2;}
+.frac-den{padding-top:2px;line-height:1.2;}
+
+/* ─── DIVIDER ─── */
+.divider{height:1px;background:var(--border);margin:40px 0;}
+
+/* ─── MODE SELECTOR ─── */
+.g-mode-selector{display:flex;gap:8px;margin:20px 0 28px;flex-wrap:wrap;}
+.g-mode-btn{flex:1;min-width:100px;padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);background:var(--s2);cursor:pointer;text-align:center;transition:all .2s;font-family:'Plus Jakarta Sans';}
+.g-mode-btn .gm-icon{font-size:18px;display:block;margin-bottom:4px;}
+.g-mode-btn .gm-name{font-size:12px;font-weight:700;color:var(--txt);display:block;}
+.g-mode-btn .gm-desc{font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+.g-mode-btn:hover{border-color:var(--violet);}
+.g-mode-btn.gm-active{border-color:var(--violet);background:var(--violet-d);}
+.g-mode-btn.gm-active .gm-name{color:var(--violet);}
+
+/* ─── NARRATION ─── */
+.g-narration{display:flex;gap:12px;align-items:flex-start;background:var(--s2);border:1px solid var(--violet-b);border-radius:10px;padding:14px 18px;margin-bottom:24px;font-size:13.5px;line-height:1.65;color:var(--soft);}
+.g-narration-avatar{width:36px;height:36px;border-radius:50%;background:var(--violet-d);border:1px solid var(--violet-b);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.g-narration strong{color:var(--txt);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .main{margin-left:0;}
+  .hero{padding:48px 24px 40px;}
+  .hero h1{font-size:38px;}
+  .content{padding:32px 24px 80px;}
+  #gHUD{display:none;}
+  #gHUD-toggle{display:none;}
+}
+
+/* ─── FADE IN SECTIONS ─── */
+.section{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.section.visible{opacity:1;transform:translateY(0);}
+
+/* ─── ANIMATED NUMBER ─── */
+.anim-num{display:inline-block;transition:all .4s ease;}
+
+/* ─── FORMULA HIGHLIGHT ─── */
+.formula-big{text-align:center;margin:16px 0;font-family:'DM Mono';font-size:18px;padding:16px;background:var(--s2);border:1px solid var(--border);border-radius:10px;color:var(--violet);}
+
+/* ─── NUMBER LINE (médiane) ─── */
+.number-line{display:flex;align-items:center;gap:0;margin:20px 0;overflow-x:auto;padding:10px 0;}
+.nl-val{width:44px;height:44px;border-radius:8px;background:var(--s1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'DM Mono';font-size:14px;font-weight:700;color:var(--txt);flex-shrink:0;transition:all .4s;}
+.nl-val.med{background:var(--orange-d);border-color:var(--orange);color:var(--orange);transform:scale(1.15);box-shadow:0 0 16px rgba(255,140,66,.4);}
+.nl-arr{color:var(--border);font-size:18px;flex-shrink:0;padding:0 2px;}
+
+/* ─── SKILL BARS ─── */
+.skill-bar-row{display:flex;align-items:center;gap:12px;margin:8px 0;}
+.skill-bar-label{font-size:12px;color:var(--muted);width:90px;}
+.skill-bar-track{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;}
+.skill-bar-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.skill-bar-val{font-family:'DM Mono';font-size:11px;color:var(--soft);width:32px;text-align:right;}
+</style>
+</head>
+<body>
+
+<!-- CONFETTI CANVAS -->
+<canvas id="confettiCanvas"></canvas>
+
+<!-- SUCCESS OVERLAY -->
+<div id="successOverlay">
+  <div class="success-text" id="successText">🏆 BRAVO !</div>
+</div>
+
+<!-- TOAST -->
+<div id="gToastContainer"></div>
+
+<!-- HUD -->
+<button id="gHUD-toggle" onclick="gHUDtoggle()">◀</button>
+<div id="gHUD">
+  <div class="hud-title">📊 Tableau de bord</div>
+  <div class="hud-level-badge">
+    <div class="hud-level-icon" id="gLevelIcon">🌱</div>
+    <div class="hud-level-info">
+      <div class="hud-level-name" id="gLevelName">Novice</div>
+      <div class="hud-level-sub" id="gLevelSub">Niveau 1</div>
+    </div>
+  </div>
+  <div class="hud-xp-label"><span>XP Total</span><strong id="gXPLabel">0 / 60</strong></div>
+  <div class="hud-xp-track"><div class="hud-xp-fill" id="gXPFill" style="width:0%"></div></div>
+  <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Compétences</div>
+  <div class="skill-bar-row">
+    <span class="skill-bar-label">📊 Moyenne</span>
+    <div class="skill-bar-track"><div class="skill-bar-fill" id="skMoy" style="width:0%;background:var(--sky);"></div></div>
+    <span class="skill-bar-val" id="skMoyV">0</span>
+  </div>
+  <div class="skill-bar-row">
+    <span class="skill-bar-label">📐 Médiane</span>
+    <div class="skill-bar-track"><div class="skill-bar-fill" id="skMed" style="width:0%;background:var(--orange);"></div></div>
+    <span class="skill-bar-val" id="skMedV">0</span>
+  </div>
+  <div class="skill-bar-row">
+    <span class="skill-bar-label">🥧 Diagramme</span>
+    <div class="skill-bar-track"><div class="skill-bar-fill" id="skDia" style="width:0%;background:var(--teal);"></div></div>
+    <span class="skill-bar-val" id="skDiaV">0</span>
+  </div>
+  <div style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:8px 0 6px;">Badges</div>
+  <div class="hud-badges">
+    <div class="hud-badge-slot" id="badge-moy" title="Maître de la Moyenne">📊</div>
+    <div class="hud-badge-slot" id="badge-med" title="Expert Médiane">📐</div>
+    <div class="hud-badge-slot" id="badge-dia" title="Architecte de Données">🥧</div>
+    <div class="hud-badge-slot" id="badge-quiz" title="Champion du Quiz">🏆</div>
+    <div class="hud-badge-slot" id="badge-all" title="Statisticien Étoile">⭐</div>
+  </div>
+</div>
+
+<!-- PROF BANNER -->
+<div class="prof-banner">
+  👨‍🏫 Cours de Mathématiques — 4ème
+  <span>Statistiques · Moyenne · Médiane · Diagramme circulaire</span>
+</div>
+
+<!-- END SCREEN -->
+<div id="gEndScreen">
+  <div class="g-end-card">
+    <span class="g-end-emoji" id="gEndEmoji">🏆</span>
+    <div class="g-end-title">Mission <em>accomplie</em> !</div>
+    <div class="g-end-sub" id="gEndSub">Tu as terminé le cours de statistiques.</div>
+    <div class="g-end-stats">
+      <div class="g-end-stat"><div class="g-end-stat-val" id="gEndXP">0</div><div class="g-end-stat-lbl">XP Total</div></div>
+      <div class="g-end-stat"><div class="g-end-stat-val" id="gEndLevel">—</div><div class="g-end-stat-lbl">Niveau</div></div>
+      <div class="g-end-stat"><div class="g-end-stat-val" id="gEndBadges">0/5</div><div class="g-end-stat-lbl">Badges</div></div>
+    </div>
+    <div class="g-end-badges" id="gEndBadgeList"></div>
+    <div class="g-end-msg" id="gEndMsg">Félicitations !</div>
+    <button class="g-end-close" onclick="document.getElementById('gEndScreen').classList.remove('show')">Fermer</button>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo">
+    <div class="logo-eyebrow">Mathématiques · 4ème</div>
+    <div class="logo-title">Statistiques</div>
+    <div class="logo-level">Cours interactif complet</div>
+  </div>
+  <div class="nav-group">
+    <span class="nav-label">Le cours</span>
+    <a class="nlink on" href="#s1"><span class="nd"></span>La Moyenne</a>
+    <a class="nlink" href="#s2"><span class="nd"></span>La Médiane</a>
+    <a class="nlink" href="#s3"><span class="nd"></span>Diagramme circulaire</a>
+  </div>
+  <div class="nav-group" style="margin-top:10px;">
+    <span class="nav-label">Pratique</span>
+    <a class="nlink" href="#s4"><span class="nd"></span>Exercices interactifs</a>
+    <a class="nlink" href="#s5"><span class="nd"></span>Contrôle blanc</a>
+    <a class="nlink" href="#s6"><span class="nd"></span>Trophées &amp; Skins</a>
+    <a class="nlink" href="#s7"><span class="nd"></span>Classement</a>
+    <a class="nlink" href="#s8" style="color:var(--amber);"><span class="nd" style="background:var(--amber-d);border:1px solid var(--amber-b);"></span>Fiches PDF</a>
+  </div>
+  <div class="g-sidebar-hud">
+    <div class="g-sidebar-xp-row">
+      <span style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;">XP</span>
+      <span class="g-sidebar-xp-val" id="gSideXP">0 pts</span>
+    </div>
+    <div class="g-sidebar-track"><div class="g-sidebar-fill" id="gSideFill" style="width:0%"></div></div>
+  </div>
+  <div class="theme-toggle" onclick="toggleTheme()">
+    <span id="themeLabel">🌙 Mode nuit</span>
+    <div class="toggle-track" id="toggleTrack"><div class="toggle-thumb"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="hero">
+    <div class="hero-deco">Moy = S ÷ n</div>
+    <!-- NOM DU PROF -->
+    <div style="display:inline-flex;align-items:center;gap:8px;background:var(--violet-d);border:1px solid var(--violet-b);border-radius:8px;padding:6px 14px;margin-bottom:14px;">
+      <span style="font-size:16px;">👨‍🏫</span>
+      <span style="font-size:12px;font-weight:700;color:var(--violet);letter-spacing:.5px;">Cours de Mathématiques de Monsieur Julien</span>
+    </div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:var(--amber);margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+      <span style="background:var(--amber-d);border:1px solid var(--amber-b);padding:4px 12px;border-radius:6px;">📊 Cours complet · 4ème</span>
+    </div>
+    <div class="hero-eyebrow">Programme officiel 4ème</div>
+    <h1>Statistiques<br>& <em>Données</em></h1>
+    <p class="hero-desc">Apprends à analyser des données réelles : calcule des <strong>moyennes</strong>, trouve des <strong>médianes</strong> et construis de beaux <strong>diagrammes circulaires</strong>.</p>
+    <div class="obj-row">
+      <div class="obj-chip">📊 Calculer une moyenne</div>
+      <div class="obj-chip">📐 Trouver une médiane</div>
+      <div class="obj-chip">🥧 Lire un diagramme circulaire</div>
+      <div class="obj-chip">🎯 Interpréter des données</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="g-narration">
+      <div class="g-narration-avatar">🔬</div>
+      <div><strong>Mission : Analyste de données junior</strong><br>
+      Tu vas apprendre à analyser des données comme un pro. Chaque section t'apporte de l'XP et des badges. Complète les défis pour monter de niveau et débloquer des trophées exclusifs !</div>
+    </div>
+
+    <div class="g-mode-selector">
+      <div class="g-mode-btn gm-active" data-mode="normal" onclick="gSetMode('normal',this)">
+        <span class="gm-icon">🟡</span><span class="gm-name">Normal</span><span class="gm-desc">Cours complet</span>
+      </div>
+      <div class="g-mode-btn" data-mode="easy" onclick="gSetMode('easy',this)">
+        <span class="gm-icon">🟢</span><span class="gm-name">Guidé</span><span class="gm-desc">Avec indices</span>
+      </div>
+      <div class="g-mode-btn" data-mode="hard" onclick="gSetMode('hard',this)">
+        <span class="gm-icon">🔴</span><span class="gm-name">Expert</span><span class="gm-desc">XP ×2, sans aide</span>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         S1 : LA MOYENNE
+    ════════════════════════════════ -->
+    <div class="section" id="s1">
+      <div class="sec-hdr">
+        <div class="sec-n">01</div>
+        <div>
+          <div class="sec-title">La Moyenne</div>
+          <div class="sec-sub">Comprendre, calculer, interpréter</div>
+        </div>
+      </div>
+      <div class="g-objective">Savoir calculer une moyenne simple et pondérée</div>
+
+      <div class="card cdef">
+        <p>La <strong>moyenne</strong> d'une série de valeurs est le nombre qui représente "le centre" de cette série.</p>
+
+        <!-- ✦ FRACTION PÉDAGOGIQUE ANIMÉE ✦ -->
+        <div id="formuleMoyBox" style="margin:20px 0 8px;padding:28px 24px 20px;background:var(--s1);border:2px solid var(--violet-b);border-radius:18px;text-align:center;position:relative;overflow:hidden;">
+          <!-- glow bg -->
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(160,125,255,.08),transparent);pointer-events:none;"></div>
+
+          <div style="font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--violet);margin-bottom:20px;opacity:.7;">LA FORMULE DE LA MOYENNE</div>
+
+          <!-- Fraction principale -->
+          <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;">
+
+            <!-- LEFT : mot Moyenne -->
+            <div style="background:var(--violet-d);border:2px solid var(--violet-b);border-radius:14px;padding:12px 22px;font-family:'Instrument Serif',serif;font-size:26px;font-weight:700;color:var(--violet);letter-spacing:.5px;animation:formulePop .5s cubic-bezier(.4,0,.2,1) .1s both;">
+              Moyenne
+            </div>
+
+            <!-- = sign -->
+            <div style="font-family:'Instrument Serif',serif;font-size:36px;color:var(--muted);animation:formulePop .4s ease .3s both;">=</div>
+
+            <!-- FRACTION BLOCK -->
+            <div style="display:inline-flex;flex-direction:column;align-items:center;gap:0;animation:formulePop .5s cubic-bezier(.4,0,.2,1) .4s both;">
+              <!-- Numérateur -->
+              <div style="background:var(--sky-d);border:2px solid var(--sky-b);border-radius:12px 12px 0 0;padding:10px 24px 12px;font-size:15px;font-weight:800;color:var(--sky);white-space:nowrap;min-width:220px;">
+                ➕ somme de <em style="color:var(--txt);font-style:normal;">toutes</em> les valeurs
+              </div>
+              <!-- BARRE DE FRACTION -->
+              <div style="height:4px;background:linear-gradient(90deg,var(--violet),var(--sky));width:100%;border-radius:0;box-shadow:0 0 12px rgba(160,125,255,.5);"></div>
+              <!-- Dénominateur -->
+              <div style="background:var(--teal-d);border:2px solid var(--teal-b);border-radius:0 0 12px 12px;padding:12px 24px 10px;font-size:15px;font-weight:800;color:var(--teal);white-space:nowrap;min-width:220px;">
+                🔢 nombre de valeurs
+              </div>
+            </div>
+          </div>
+
+          <!-- Annotation bulles -->
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap;">
+            <div style="background:var(--sky-d);border:1px solid var(--sky-b);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--sky);">⬆ Le résultat de l'addition</div>
+            <div style="background:var(--teal-d);border:1px solid var(--teal-b);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--teal);">⬇ Combien il y a de valeurs</div>
+          </div>
+
+          <!-- Mini exemple inline -->
+          <div style="margin-top:16px;padding:12px 18px;background:var(--s2);border-radius:12px;border:1px dashed var(--border);display:inline-block;font-size:13px;font-weight:600;color:var(--soft);">
+            Ex : notes <span style="font-family:'DM Mono';color:var(--sky);">10 + 12 + 14 = 36</span> &nbsp;→&nbsp; 36 ÷ 3 = <span style="font-family:'DM Mono';color:var(--lime);font-size:16px;font-weight:800;">12</span> ✅
+          </div>
+        </div>
+
+        <style>
+        @keyframes formulePop{
+          0%{opacity:0;transform:scale(.85) translateY(10px)}
+          60%{transform:scale(1.04) translateY(-2px)}
+          100%{opacity:1;transform:scale(1) translateY(0)}
+        }
+        </style>
+      </div>
+
+      <!-- Exemple animé pas à pas -->
+      <div class="card cex">
+        <p><strong>Exemple :</strong> Les notes de Louis en maths ce trimestre :</p>
+        <div id="notesDisplay" style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;justify-content:center;">
+          <div class="sort-val" id="n1">12</div>
+          <div class="sort-val" id="n2">8</div>
+          <div class="sort-val" id="n3">15</div>
+          <div class="sort-val" id="n4">10</div>
+          <div class="sort-val" id="n5">17</div>
+          <div class="sort-val" id="n6">14</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="sort-btn primary" onclick="animateMoyenne()">▶ Calculer la moyenne étape par étape</button>
+          <button class="sort-btn" onclick="resetMoyenne()">↺ Réinitialiser</button>
+        </div>
+        <div id="moyenneSteps" class="calc-steps-display" style="margin-top:14px;">
+          <div id="step1" style="display:none;color:var(--muted);">Étape 1 — Additionner toutes les notes :</div>
+          <div id="step2" style="display:none;color:var(--violet);font-weight:700;">12 + 8 + 15 + 10 + 17 + 14 = <span style="color:var(--sky);">76</span></div>
+          <div id="step3" style="display:none;color:var(--muted);margin-top:6px;">Étape 2 — Diviser par le nombre de notes (6) :</div>
+          <div id="step4" style="display:none;color:var(--teal);font-weight:700;">76 ÷ 6 ≈ <span style="color:var(--lime);font-size:18px;">12,67</span></div>
+          <div id="step5" style="display:none;color:var(--amber);margin-top:6px;">✅ La moyenne de Louis est <strong style="color:var(--amber);font-size:16px;">12,67 / 20</strong></div>
+        </div>
+      </div>
+
+      <div class="card cmet">
+        <p style="margin-bottom:8px;"><strong>Méthode en 3 étapes :</strong></p>
+        <div class="steps">
+          <div class="sr"><div class="slbl">Étape 1</div><div class="seq"><span class="h">Lister</span> toutes les valeurs</div></div>
+          <div class="sr"><div class="slbl">Étape 2</div><div class="seq"><span class="h">Additionner</span> toutes les valeurs ensemble</div></div>
+          <div class="sr"><div class="slbl">Étape 3</div><div class="seq"><span class="h">Diviser</span> la somme par le nombre de valeurs → <span class="ok">c'est la moyenne !</span></div></div>
+        </div>
+      </div>
+
+      <!-- Moyenne pondérée -->
+      <p style="margin-bottom:6px;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:24px;">Moyenne pondérée</p>
+      <div class="card cdef">
+        <p>Quand certaines valeurs comptent <strong>plus que d'autres</strong> (comme les coefficients en cours !), on utilise la <strong>moyenne pondérée</strong>.</p>
+        <!-- EXPLICATION VISUELLE SIMPLE -->
+        <div style="margin:14px 0;padding:14px 18px;background:var(--s2);border-radius:12px;border:1px solid var(--border);">
+          <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:10px;">📋 COMMENT FAIRE ?</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--violet-d);border-radius:8px;border:1px solid var(--violet-b);">
+              <span style="font-size:18px;">1️⃣</span>
+              <span style="font-size:13px;font-weight:600;color:var(--txt);">On multiplie chaque note par son coefficient</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--sky-d);border-radius:8px;border:1px solid var(--sky-b);">
+              <span style="font-size:18px;">2️⃣</span>
+              <span style="font-size:13px;font-weight:600;color:var(--txt);">On additionne tous ces produits</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--teal-d);border-radius:8px;border:1px solid var(--teal-b);">
+              <span style="font-size:18px;">3️⃣</span>
+              <span style="font-size:13px;font-weight:600;color:var(--txt);">On divise par la somme de tous les coefficients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p><strong>Exemple :</strong> Bulletin de Sofia — calcul de la moyenne avec coefficients :</p>
+        <div style="overflow-x:auto;">
+          <table class="stat-table">
+            <thead><tr><th>Matière</th><th>Note /20</th><th>Coefficient</th><th>Note × Coef</th></tr></thead>
+            <tbody>
+              <tr><td>Mathématiques</td><td class="hi2">14</td><td>5</td><td class="hi">70</td></tr>
+              <tr><td>Français</td><td class="hi2">12</td><td>4</td><td class="hi">48</td></tr>
+              <tr><td>Histoire-Géo</td><td class="hi2">16</td><td>3</td><td class="hi">48</td></tr>
+              <tr><td>Sciences</td><td class="hi2">11</td><td>3</td><td class="hi">33</td></tr>
+              <tr><td>Sport</td><td class="hi2">18</td><td>2</td><td class="hi">36</td></tr>
+              <tr class="total"><td>TOTAL</td><td>—</td><td>17</td><td>235</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="steps" style="margin-top:10px;">
+          <div class="sr"><div class="slbl">Calcul</div><div class="seq"><span class="h">235 ÷ 17</span> = <span class="ok">13,82 / 20</span></div></div>
+          <div class="sr"><div class="slbl">Résultat</div><div class="seq">Sofia a une moyenne générale de <span class="ok">13,82</span> ✨</div></div>
+        </div>
+      </div>
+
+      <!-- Calculateur interactif -->
+      <div class="calc-box">
+        <div class="calc-title">🧮 Calculateur de moyenne interactif</div>
+        <p style="font-size:13px;color:var(--soft);margin-bottom:14px;">Entre jusqu'à 8 valeurs séparées par des virgules ou espaces, puis clique sur Calculer :</p>
+        <div class="calc-row">
+          <input class="calc-input" id="moyInput" placeholder="ex: 12,15,8,17" style="width:260px;" type="text" value="12, 15, 8, 17, 14">
+          <button class="calc-btn" onclick="calcMoyenne()">Calculer</button>
+          <button class="calc-btn" style="background:transparent;border:1px solid var(--border);color:var(--muted);" onclick="resetCalc()">Effacer</button>
+        </div>
+        <div id="moyResult" style="display:none;">
+          <div class="calc-result" id="moyResultVal">—</div>
+          <div class="calc-steps-display on" id="moyStepsDetail" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card ctip">
+        <p><strong>Astuce :</strong> La moyenne est très sensible aux valeurs extrêmes. Une seule très mauvaise note peut faire chuter la moyenne. C'est pourquoi on utilise parfois la médiane pour mieux représenter un groupe !</p>
+      </div>
+
+      <div class="card clife">
+        <p>Les <strong>météorologistes</strong> calculent la température moyenne mensuelle. Les <strong>profs</strong> calculent les moyennes de classe. Les <strong>sportifs</strong> suivent leurs moyennes de performance. Les <strong>entreprises</strong> calculent le salaire moyen pour les statistiques nationales.</p>
+      </div>
+
+      <!-- DÉFI S1 -->
+      <div class="g-challenge" id="gc-s1">
+        <div class="g-challenge-header">
+          <span class="g-challenge-tag">⚡ Défi — Moyenne</span>
+        </div>
+        <div class="g-challenge-q">Emma a obtenu ces notes en sport : 14, 9, 18, 11, 13. Quelle est sa moyenne ?</div>
+        <div class="g-challenge-opts">
+          <button class="g-copt" onclick="gChallenge('s1',this,false,'Calcul : (14+9+18+11+13) ÷ 5 = 65 ÷ 5 = 13')">12</button>
+          <button class="g-copt" onclick="gChallenge('s1',this,true,'Calcul : (14+9+18+11+13) ÷ 5 = 65 ÷ 5 = 13')">13</button>
+          <button class="g-copt" onclick="gChallenge('s1',this,false,'Calcul : (14+9+18+11+13) ÷ 5 = 65 ÷ 5 = 13')">14</button>
+          <button class="g-copt" onclick="gChallenge('s1',this,false,'Calcul : (14+9+18+11+13) ÷ 5 = 65 ÷ 5 = 13')">15</button>
+        </div>
+        <div class="g-challenge-fb" id="gcf-s1"></div>
+        <div class="g-xp-reward">+15 XP en Moyenne si correct</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S2 : LA MÉDIANE
+    ════════════════════════════════ -->
+    <div class="section" id="s2">
+      <div class="sec-hdr">
+        <div class="sec-n">02</div>
+        <div>
+          <div class="sec-title">La Médiane</div>
+          <div class="sec-sub">La valeur du milieu d'une série ordonnée</div>
+        </div>
+      </div>
+      <div class="g-objective">Savoir trouver la médiane d'une série — nombre pair et impair</div>
+
+      <div class="card cdef">
+        <p>La <strong>médiane</strong> est la valeur qui partage une série ordonnée (rangée dans l'ordre) en <strong>deux moitiés égales</strong> : 50 % des valeurs sont en dessous, 50 % au-dessus.</p>
+        <p style="margin-top:8px;">👉 La médiane n'est <strong>pas</strong> sensible aux valeurs extrêmes — c'est son grand avantage !</p>
+      </div>
+
+      <!-- Animation tri -->
+      <div class="card cmet">
+        <p><strong>Méthode :</strong></p>
+        <div class="steps">
+          <div class="sr"><div class="slbl">Étape 1</div><div class="seq"><span class="h">Ranger</span> les valeurs dans l'ordre croissant</div></div>
+          <div class="sr"><div class="slbl">Étape 2 (impair)</div><div class="seq"><span class="h">Prendre</span> la valeur centrale</div></div>
+          <div class="sr"><div class="slbl">Étape 2 (pair)</div><div class="seq"><span class="h">Faire la moyenne</span> des deux valeurs centrales</div></div>
+        </div>
+      </div>
+
+      <!-- Cas impair — animation -->
+      <p style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;">Cas 1 — Nombre impair de valeurs</p>
+      <div class="card cex">
+        <p><strong>Série :</strong> Temps de trajet (en min) de 7 élèves pour aller au collège : <span style="font-family:'DM Mono';color:var(--sky);">25 — 10 — 35 — 15 — 20 — 5 — 30</span></p>
+        <p style="margin-top:8px;color:var(--muted);font-size:13px;">Clique sur "Trier" pour voir la magie opérer !</p>
+        <div class="sort-container" id="sortContainer1">
+          <div class="sort-val" data-val="25">25</div>
+          <div class="sort-val" data-val="10">10</div>
+          <div class="sort-val" data-val="35">35</div>
+          <div class="sort-val" data-val="15">15</div>
+          <div class="sort-val" data-val="20">20</div>
+          <div class="sort-val" data-val="5">5</div>
+          <div class="sort-val" data-val="30">30</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="sort-btn primary" onclick="sortAndHighlightMedian('sortContainer1',false)">▶ Trier & trouver la médiane</button>
+          <button class="sort-btn" onclick="resetSort('sortContainer1',[25,10,35,15,20,5,30])">↺ Reset</button>
+        </div>
+        <div id="medResult1" style="display:none;margin-top:14px;padding:12px 16px;background:var(--orange-d);border:1px solid var(--orange-b);border-radius:8px;font-family:'DM Mono';font-size:14px;color:var(--orange);">
+          📐 Série ordonnée : 5 — 10 — 15 — <strong style="font-size:18px;text-decoration:underline;">20</strong> — 25 — 30 — 35<br>
+          La valeur centrale est la <strong>4ème valeur</strong> (7 valeurs → position (7+1)/2 = 4).<br>
+          <span style="color:var(--lime);">Médiane = 20 minutes</span>
+        </div>
+      </div>
+
+      <!-- Cas pair -->
+      <p style="font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;">Cas 2 — Nombre pair de valeurs</p>
+      <div class="card cex">
+        <p><strong>Série :</strong> Points marqués lors de 8 matchs de basket : <span style="font-family:'DM Mono';color:var(--sky);">18 — 32 — 24 — 15 — 28 — 12 — 21 — 35</span></p>
+        <div class="sort-container" id="sortContainer2">
+          <div class="sort-val" data-val="18">18</div>
+          <div class="sort-val" data-val="32">32</div>
+          <div class="sort-val" data-val="24">24</div>
+          <div class="sort-val" data-val="15">15</div>
+          <div class="sort-val" data-val="28">28</div>
+          <div class="sort-val" data-val="12">12</div>
+          <div class="sort-val" data-val="21">21</div>
+          <div class="sort-val" data-val="35">35</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="sort-btn primary" onclick="sortAndHighlightMedian('sortContainer2',true)">▶ Trier & trouver la médiane</button>
+          <button class="sort-btn" onclick="resetSort('sortContainer2',[18,32,24,15,28,12,21,35])">↺ Reset</button>
+        </div>
+        <div id="medResult2" style="display:none;margin-top:14px;padding:12px 16px;background:var(--orange-d);border:1px solid var(--orange-b);border-radius:8px;font-family:'DM Mono';font-size:14px;color:var(--orange);">
+          📐 Série ordonnée : 12 — 15 — 18 — <strong style="font-size:16px;text-decoration:underline;">21</strong> — <strong style="font-size:16px;text-decoration:underline;">24</strong> — 28 — 32 — 35<br>
+          8 valeurs paires → les deux valeurs centrales sont en <strong>position 4 et 5</strong> : 21 et 24.<br>
+          Médiane = (21 + 24) ÷ 2 = <span style="color:var(--lime);">22,5 points</span>
+        </div>
+      </div>
+
+      <div class="card cwarn">
+        <p><strong>À retenir :</strong> On doit <em>toujours</em> trier la série avant de chercher la médiane. Une série non triée ne permet pas de trouver la valeur centrale correctement !</p>
+      </div>
+
+      <div class="card ctip">
+        <p><strong>Médiane vs Moyenne :</strong> Salaires dans une entreprise : 10 salariés à 1 500 €, 1 PDG à 50 000 €. La <strong>moyenne</strong> serait ≈ 5 954 €, mais la <strong>médiane</strong> serait 1 500 € — ce qui représente mieux la réalité de la majorité des employés.</p>
+      </div>
+
+      <!-- DÉFI S2 -->
+      <div class="g-challenge" id="gc-s2">
+        <div class="g-challenge-header">
+          <span class="g-challenge-tag">⚡ Défi — Médiane</span>
+        </div>
+        <div class="g-challenge-q">Série de données (déjà triée) : 3 — 7 — 9 — 12 — 18. Quelle est la médiane ?</div>
+        <div class="g-challenge-opts">
+          <button class="g-copt" onclick="gChallenge('s2',this,false,'5 valeurs (impair) → position centrale = 3ème valeur = 9')">7</button>
+          <button class="g-copt" onclick="gChallenge('s2',this,true,'5 valeurs (impair) → position centrale = 3ème valeur = 9')">9</button>
+          <button class="g-copt" onclick="gChallenge('s2',this,false,'5 valeurs (impair) → position centrale = 3ème valeur = 9')">10,5</button>
+          <button class="g-copt" onclick="gChallenge('s2',this,false,'5 valeurs (impair) → position centrale = 3ème valeur = 9')">12</button>
+        </div>
+        <div class="g-challenge-fb" id="gcf-s2"></div>
+        <div class="g-xp-reward">+15 XP en Médiane si correct</div>
+      </div>
+
+      <!-- DÉFI S2b -->
+      <div class="g-challenge" id="gc-s2b" style="margin-top:12px;">
+        <div class="g-challenge-header">
+          <span class="g-challenge-tag">⚡ Défi avancé — Médiane paire</span>
+        </div>
+        <div class="g-challenge-q">Série : 4 — 8 — 11 — 15 (déjà triée, 4 valeurs). Quelle est la médiane ?</div>
+        <div class="g-challenge-opts">
+          <button class="g-copt" onclick="gChallenge('s2b',this,false,'Pair → (8+11)÷2 = 9,5')">8</button>
+          <button class="g-copt" onclick="gChallenge('s2b',this,false,'Pair → (8+11)÷2 = 9,5')">11</button>
+          <button class="g-copt" onclick="gChallenge('s2b',this,true,'Pair → (8+11)÷2 = 9,5')">9,5</button>
+          <button class="g-copt" onclick="gChallenge('s2b',this,false,'Pair → (8+11)÷2 = 9,5')">10</button>
+        </div>
+        <div class="g-challenge-fb" id="gcf-s2b"></div>
+        <div class="g-xp-reward">+20 XP en Médiane si correct</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S3 : DIAGRAMME CIRCULAIRE
+    ════════════════════════════════ -->
+    <div class="section" id="s3">
+      <div class="sec-hdr">
+        <div class="sec-n">03</div>
+        <div>
+          <div class="sec-title">Le Diagramme Circulaire</div>
+          <div class="sec-sub">Transformer des données en proportions visuelles</div>
+        </div>
+      </div>
+      <div class="g-objective">Savoir calculer les angles et lire un diagramme circulaire</div>
+
+      <div class="card cdef">
+        <p>Un <strong>diagramme circulaire</strong> (ou "camembert") représente les données comme des parts d'un cercle. Chaque secteur correspond à une catégorie, et son angle est proportionnel à la fréquence.</p>
+        <div class="formula-big" style="font-size:15px;">
+          <span style="color:var(--sky);">Angle du secteur =</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 8px;">
+            <span style="border-bottom:1.5px solid var(--violet);padding-bottom:2px;color:var(--violet);">Effectif</span>
+            <span style="padding-top:2px;color:var(--teal);">Effectif total</span>
+          </span>
+          <span style="color:var(--sky);">× 360°</span>
+        </div>
+      </div>
+
+      <!-- Tabs pour changer d'exemple -->
+      <div class="pie-tabs">
+        <button class="pie-tab active" onclick="setPieDataset(0,this)">🎮 Jeux vidéo</button>
+        <button class="pie-tab" onclick="setPieDataset(1,this)">🎵 Musique</button>
+        <button class="pie-tab" onclick="setPieDataset(2,this)">🏃 Sports</button>
+        <button class="pie-tab" onclick="setPieDataset(3,this)">📱 Réseaux sociaux</button>
+      </div>
+
+      <!-- Tableau de données -->
+      <div style="overflow-x:auto;">
+        <table class="pie-data-table" id="pieTable">
+          <thead><tr><th>Catégorie</th><th>Effectif</th><th>Fréquence (%)</th><th>Angle (°)</th></tr></thead>
+          <tbody id="pieTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Diagramme interactif -->
+      <div class="pie-main-grid">
+        <div class="pie-svg-wrap">
+          <svg id="pieSVG" viewBox="0 0 200 200"></svg>
+          <div class="pie-donut-hole">
+            <div class="pie-donut-pct" id="pieHolePct">—</div>
+            <div class="pie-donut-lbl" id="pieHoleLbl">Survole</div>
+          </div>
+        </div>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+
+      <div class="card cmet">
+        <p><strong>Méthode pour construire un diagramme circulaire :</strong></p>
+        <div class="steps">
+          <div class="sr"><div class="slbl">Étape 1</div><div class="seq"><span class="h">Calculer le total</span> de tous les effectifs</div></div>
+          <div class="sr"><div class="slbl">Étape 2</div><div class="seq"><span class="h">Calculer la fréquence</span> : effectif ÷ total × 100</div></div>
+          <div class="sr"><div class="slbl">Étape 3</div><div class="seq"><span class="h">Calculer l'angle</span> : effectif ÷ total × 360°</div></div>
+          <div class="sr"><div class="slbl">Étape 4</div><div class="seq"><span class="h">Tracer</span> les secteurs avec un rapporteur</div></div>
+        </div>
+      </div>
+
+      <div class="card cex">
+        <p><strong>Exemple détaillé :</strong> Dans une classe de 30 élèves, on demande leur jeu préféré :</p>
+        <div style="overflow-x:auto;">
+          <table class="stat-table">
+            <thead><tr><th>Jeu</th><th>Effectif</th><th>Calcul fréquence</th><th>Fréquence</th><th>Calcul angle</th><th>Angle</th></tr></thead>
+            <tbody>
+              <tr><td>Minecraft</td><td>9</td><td>9÷30×100</td><td class="hi">30 %</td><td>9÷30×360</td><td class="hi3">108°</td></tr>
+              <tr><td>Fortnite</td><td>7</td><td>7÷30×100</td><td class="hi">23 %</td><td>7÷30×360</td><td class="hi3">84°</td></tr>
+              <tr><td>FIFA</td><td>6</td><td>6÷30×100</td><td class="hi">20 %</td><td>6÷30×360</td><td class="hi3">72°</td></tr>
+              <tr><td>Roblox</td><td>5</td><td>5÷30×100</td><td class="hi">17 %</td><td>5÷30×360</td><td class="hi3">60°</td></tr>
+              <tr><td>Autres</td><td>3</td><td>3÷30×100</td><td class="hi">10 %</td><td>3÷30×360</td><td class="hi3">36°</td></tr>
+              <tr class="total"><td>Total</td><td>30</td><td>—</td><td>100 %</td><td>—</td><td>360°</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DÉFI S3 -->
+      <div class="g-challenge" id="gc-s3">
+        <div class="g-challenge-header">
+          <span class="g-challenge-tag">⚡ Défi — Diagramme circulaire</span>
+        </div>
+        <div class="g-challenge-q">Sur 40 élèves, 10 préfèrent le foot. Quel est l'angle du secteur "foot" dans le diagramme ?</div>
+        <div class="g-challenge-opts">
+          <button class="g-copt" onclick="gChallenge('s3',this,false,'10÷40×360 = 0,25×360 = 90°')">45°</button>
+          <button class="g-copt" onclick="gChallenge('s3',this,true,'10÷40×360 = 0,25×360 = 90°')">90°</button>
+          <button class="g-copt" onclick="gChallenge('s3',this,false,'10÷40×360 = 0,25×360 = 90°')">72°</button>
+          <button class="g-copt" onclick="gChallenge('s3',this,false,'10÷40×360 = 0,25×360 = 90°')">120°</button>
+        </div>
+        <div class="g-challenge-fb" id="gcf-s3"></div>
+        <div class="g-xp-reward">+15 XP en Diagramme si correct</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S4 : EXERCICES INTERACTIFS
+    ════════════════════════════════ -->
+    <div class="section" id="s4">
+      <div class="sec-hdr">
+        <div class="sec-n">04</div>
+        <div>
+          <div class="sec-title">Exercices Interactifs</div>
+          <div class="sec-sub">Mets en pratique ce que tu as appris</div>
+        </div>
+      </div>
+
+      <!-- EX 1 : Moyenne -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">💡 Exercice 1 — Calcul de moyenne</div>
+          <span class="badge beasy">Facile</span>
+        </div>
+        <div class="exbody">
+          <p>Un élève a obtenu ces notes en sciences : <span style="font-family:'DM Mono';color:var(--sky);">13, 7, 16, 12, 17</span></p>
+          <p style="margin-top:8px;">Calcule la somme des notes et la moyenne :</p>
+          <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:13px;color:var(--muted);">Somme des notes =</span>
+              <input class="calc-input" id="ex1sum" placeholder="?" style="width:80px;" type="number">
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:13px;color:var(--muted);">Moyenne =</span>
+              <input class="calc-input" id="ex1moy" placeholder="?" style="width:80px;" type="number" step="0.1">
+            </div>
+          </div>
+          <button class="corrBtn" onclick="checkEx1()">▶ Vérifier</button>
+          <div class="corrPanel" id="ex1corr">
+            <div>Somme : 13 + 7 + 16 + 12 + 17 = <strong style="color:var(--teal);">65</strong></div>
+            <div>Nombre de valeurs : <strong style="color:var(--sky);">5</strong></div>
+            <div>Moyenne : 65 ÷ 5 = <strong style="color:var(--lime);">13</strong> ✅</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EX 2 : Médiane -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">💡 Exercice 2 — Médiane d'une série</div>
+          <span class="badge bmid">Intermédiaire</span>
+        </div>
+        <div class="exbody">
+          <p>Voici les âges (en ans) de 9 membres d'une équipe de handball :</p>
+          <p style="font-family:'DM Mono';color:var(--sky);margin:8px 0;">16 — 14 — 18 — 15 — 16 — 13 — 17 — 15 — 14</p>
+          <p>Trie les données et trouve la médiane :</p>
+          <div style="margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-size:13px;color:var(--muted);">Série triée (séparée par virgules) :</span>
+            <input class="calc-input" id="ex2tri" placeholder="ex: 1,2,3..." style="width:200px;" type="text">
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <span style="font-size:13px;color:var(--muted);">Médiane =</span>
+            <input class="calc-input" id="ex2med" placeholder="?" style="width:80px;" type="number">
+          </div>
+          <button class="corrBtn" onclick="checkEx2()">▶ Vérifier</button>
+          <div class="corrPanel" id="ex2corr">
+            <div>Série triée : <strong style="color:var(--teal);">13, 14, 14, 15, 15, 16, 16, 17, 18</strong></div>
+            <div>9 valeurs (impair) → position centrale = (9+1)/2 = <strong style="color:var(--sky);">5ème</strong></div>
+            <div>Médiane = <strong style="color:var(--lime);">15 ans</strong> ✅</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EX 3 : Diagramme circulaire -->
+      <div class="exblk">
+        <div class="exhdr">
+          <div class="extitle">💡 Exercice 3 — Angles du diagramme circulaire</div>
+          <span class="badge bhard">Difficile</span>
+        </div>
+        <div class="exbody">
+          <p>Une enquête menée auprès de <strong>60 collégiens</strong> porte sur leur genre de film préféré :</p>
+          <div style="overflow-x:auto;">
+            <table class="stat-table" id="ex3table">
+              <thead><tr><th>Genre</th><th>Effectif</th><th>Fréquence (%)</th><th>Angle (°) — à compléter</th></tr></thead>
+              <tbody>
+                <tr><td>Action</td><td>18</td><td class="hi">30 %</td><td><input class="calc-input" data-ans="108" placeholder="?" style="width:70px;" type="number"></td></tr>
+                <tr><td>Comédie</td><td>15</td><td class="hi">25 %</td><td><input class="calc-input" data-ans="90" placeholder="?" style="width:70px;" type="number"></td></tr>
+                <tr><td>Horreur</td><td>12</td><td class="hi">20 %</td><td><input class="calc-input" data-ans="72" placeholder="?" style="width:70px;" type="number"></td></tr>
+                <tr><td>Animation</td><td>9</td><td class="hi">15 %</td><td><input class="calc-input" data-ans="54" placeholder="?" style="width:70px;" type="number"></td></tr>
+                <tr><td>Documentaire</td><td>6</td><td class="hi">10 %</td><td><input class="calc-input" data-ans="36" placeholder="?" style="width:70px;" type="number"></td></tr>
+                <tr class="total"><td>Total</td><td>60</td><td>100 %</td><td><strong style="color:var(--amber);">360°</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <button class="corrBtn" onclick="checkEx3()">▶ Vérifier les angles</button>
+          <div class="corrPanel" id="ex3corr">
+            <div>Formule : <strong style="color:var(--violet);">Effectif ÷ 60 × 360</strong></div>
+            <div>Action : 18÷60×360 = <strong style="color:var(--teal);">108°</strong></div>
+            <div>Comédie : 15÷60×360 = <strong style="color:var(--teal);">90°</strong></div>
+            <div>Horreur : 12÷60×360 = <strong style="color:var(--teal);">72°</strong></div>
+            <div>Animation : 9÷60×360 = <strong style="color:var(--teal);">54°</strong></div>
+            <div>Documentaire : 6÷60×360 = <strong style="color:var(--teal);">36°</strong></div>
+            <div>Vérification : 108+90+72+54+36 = <strong style="color:var(--lime);">360° ✅</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S5 : CONTRÔLE BLANC
+    ════════════════════════════════ -->
+    <div class="section" id="s5">
+      <div class="sec-hdr">
+        <div class="sec-n">05</div>
+        <div>
+          <div class="sec-title">Contrôle Blanc</div>
+          <div class="sec-sub">10 questions · Chronomètre · Correction automatique</div>
+        </div>
+      </div>
+
+      <div class="ctrl-container">
+        <!-- Écran d'accueil contrôle -->
+        <div id="ctrlStart" style="padding:40px;text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">📋</div>
+          <div style="font-family:'Instrument Serif',serif;font-size:28px;color:var(--txt);margin-bottom:10px;">Contrôle Blanc — Statistiques</div>
+          <div style="font-size:14px;color:var(--soft);margin-bottom:28px;line-height:1.6;">10 questions générées aléatoirement · Chronomètre 15 minutes<br>Moyenne, Médiane, Diagrammes circulaires</div>
+          <button class="ctrl-btn primary" onclick="startCtrl()" style="font-size:16px;padding:14px 40px;">▶ Commencer le contrôle</button>
+        </div>
+        <!-- Quiz actif -->
+        <div id="ctrlActive" style="display:none;">
+          <div class="ctrl-header">
+            <div>
+              <div class="ctrl-title">Contrôle Blanc</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="ctrlQStatus">Question 1/10</div>
+            </div>
+            <div class="ctrl-timer" id="ctrlTimer">15:00</div>
+          </div>
+          <div class="ctrl-body">
+            <div class="ctrl-progress"><div class="ctrl-progress-fill" id="ctrlProgressFill" style="width:0%"></div></div>
+            <div class="ctrl-q-num" id="ctrlQNum">QUESTION 1 / 10</div>
+            <div class="ctrl-q-text" id="ctrlQText">Chargement...</div>
+            <div class="ctrl-q-opts" id="ctrlQOpts"></div>
+            <div class="ctrl-nav">
+              <button class="ctrl-btn" id="ctrlPrevBtn" onclick="ctrlNav(-1)" disabled>← Précédent</button>
+              <button class="ctrl-btn primary" id="ctrlNextBtn" onclick="ctrlNav(1)">Suivant →</button>
+            </div>
+          </div>
+        </div>
+        <!-- Résultats -->
+        <div class="ctrl-result" id="ctrlResult">
+          <div class="ctrl-score-big" id="ctrlScoreBig">7/10</div>
+          <div class="ctrl-grade" id="ctrlGrade" style="color:var(--teal);">Très Bien ! 🎉</div>
+          <div style="font-size:14px;color:var(--soft);margin-bottom:28px;" id="ctrlTime">Temps : 8m 23s</div>
+          <div id="ctrlCorrItems"></div>
+          <button class="ctrl-btn primary" onclick="resetCtrl()" style="margin-top:20px;">↺ Recommencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S6 : TROPHÉES & SKINS
+    ════════════════════════════════ -->
+    <div class="section" id="s6">
+      <div class="sec-hdr">
+        <div class="sec-n">06</div>
+        <div>
+          <div class="sec-title">Trophées &amp; Récompenses</div>
+          <div class="sec-sub">Débloques des trophées en progressant</div>
+        </div>
+      </div>
+
+      <div class="trophy-grid" id="trophyGrid">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S7 : CLASSEMENT
+    ════════════════════════════════ -->
+    <div class="section" id="s7">
+      <div class="sec-hdr">
+        <div class="sec-n">07</div>
+        <div>
+          <div class="sec-title">Classement</div>
+          <div class="sec-sub">Compétition entre élèves</div>
+        </div>
+      </div>
+
+      <div class="lb-container">
+        <div class="lb-header"><div class="lb-title">🏆 Top Statisticiens de la Classe</div></div>
+        <div class="lb-podium">
+          <div class="lb-pod lb-pod-2">
+            <div class="lb-pod-avatar">🦊</div>
+            <div class="lb-pod-name">Maxime</div>
+            <div class="lb-pod-xp">145 XP</div>
+            <div class="lb-pod-bar"></div>
+          </div>
+          <div class="lb-pod lb-pod-1">
+            <div class="lb-pod-avatar">🦁</div>
+            <div class="lb-pod-name">Sofia</div>
+            <div class="lb-pod-xp">210 XP</div>
+            <div class="lb-pod-bar"></div>
+          </div>
+          <div class="lb-pod lb-pod-3">
+            <div class="lb-pod-avatar">🐯</div>
+            <div class="lb-pod-name">Lucas</div>
+            <div class="lb-pod-xp">130 XP</div>
+            <div class="lb-pod-bar"></div>
+          </div>
+        </div>
+        <div id="lbRows"></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════
+         S8 : FICHES PDF
+    ════════════════════════════════ -->
+    <div class="section" id="s8">
+      <div class="sec-hdr">
+        <div class="sec-n">08</div>
+        <div>
+          <div class="sec-title">Fiches de Révision</div>
+          <div class="sec-sub">Télécharge tes fiches PDF</div>
+        </div>
+      </div>
+
+      <div class="pdf-actions">
+        <button class="pdf-btn primary" onclick="generatePDF()">📥 Télécharger la fiche de révision</button>
+        <button class="pdf-btn" onclick="generateMindmap()">🗺️ Télécharger la carte mentale</button>
+      </div>
+
+      <div style="background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:16px;">
+        <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Aperçu de la fiche</div>
+        <div style="font-family:'DM Mono';font-size:13px;line-height:2;color:var(--soft);">
+          <div style="color:var(--violet);font-size:16px;font-weight:700;margin-bottom:8px;">📊 STATISTIQUES — 4ème</div>
+          <div><span style="color:var(--sky);">① MOYENNE</span> : Somme des valeurs ÷ nombre de valeurs</div>
+          <div><span style="color:var(--orange);">② MÉDIANE</span> : Trier → valeur centrale (impair) ou moyenne des 2 centrales (pair)</div>
+          <div><span style="color:var(--teal);">③ DIAGRAMME</span> : Angle = effectif/total × 360°</div>
+          <div style="margin-top:8px;color:var(--amber);">💡 La médiane est insensible aux valeurs extrêmes.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- BOUTON FIN -->
+    <div style="text-align:center;padding:20px 0 40px;">
+      <button class="ctrl-btn primary" style="font-size:15px;padding:14px 36px;" onclick="gShowEndScreen()">🏆 Voir mon bilan final</button>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+/* ══════════════════════════════════════════════
+   THEME TOGGLE
+══════════════════════════════════════════════ */
+let isLight = false;
+function toggleTheme() {
+  isLight = !isLight;
+  document.body.classList.toggle('light', isLight);
+  document.getElementById('themeLabel').textContent = isLight ? '☀️ Mode jour' : '🌙 Mode nuit';
+  document.getElementById('toggleTrack').classList.toggle('on', isLight);
+}
+
+/* ══════════════════════════════════════════════
+   GAMIFICATION STATE
+══════════════════════════════════════════════ */
+const G = JSON.parse(localStorage.getItem('stats4G') || JSON.stringify({
+  xp:0, level:1,
+  skills:{moy:0,med:0,dia:0},
+  badges:{moy:false,med:false,dia:false,quiz:false,all:false},
+  mode:'normal',
+  quizScore:0
+}));
+
+const LEVELS = [
+  {name:'Novice',icon:'🌱',min:0,max:60},
+  {name:'Apprenti',icon:'📚',min:60,max:150},
+  {name:'Analyste',icon:'📊',min:150,max:280},
+  {name:'Expert',icon:'🔬',min:280,max:450},
+  {name:'Légende',icon:'⭐',min:450,max:9999}
+];
+
+function saveG(){localStorage.setItem('stats4G',JSON.stringify(G));}
+function gCurrentLevel(){return LEVELS.find(l=>G.xp>=l.min&&G.xp<l.max)||LEVELS[LEVELS.length-1];}
+
+function gAddXP(amount, skill, e){
+  const mult = G.mode==='hard'?2:1;
+  const earned = amount*mult;
+  G.xp += earned;
+  if(skill&&G.skills[skill]!==undefined) G.skills[skill] += earned;
+  gCheckBadges();
+  gRefreshHUD();
+  saveG();
+  gXPPopup(earned, e);
+  gToast(`+${earned} XP 🎯`, 'toast-xp');
+}
+
+function gXPPopup(amt, e){
+  const el = document.createElement('div');
+  el.className='g-xp-pop';
+  el.textContent='+'+amt+' XP';
+  el.style.left=(Math.random()*60+20)+'vw';
+  el.style.top='50vh';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1500);
+}
+
+function gCheckBadges(){
+  if(G.skills.moy>=30&&!G.badges.moy){G.badges.moy=true;gToast('🏅 Badge débloqué : Maître de la Moyenne !','toast-badge');showSuccess('🏅');}
+  if(G.skills.med>=30&&!G.badges.med){G.badges.med=true;gToast('🏅 Badge débloqué : Expert Médiane !','toast-badge');showSuccess('🏅');}
+  if(G.skills.dia>=30&&!G.badges.dia){G.badges.dia=true;gToast('🏅 Badge débloqué : Architecte de Données !','toast-badge');showSuccess('🏅');}
+  if(G.quizScore>=7&&!G.badges.quiz){G.badges.quiz=true;gToast('🏆 Badge Champion du Quiz !','toast-badge');showSuccess('🏆');}
+  if(G.badges.moy&&G.badges.med&&G.badges.dia&&G.badges.quiz&&!G.badges.all){G.badges.all=true;gToast('⭐ LÉGENDAIRE ! Statisticien Étoile !','toast-badge');triggerConfetti();showSuccess('⭐ LÉGENDAIRE !');}
+}
+
+function gRefreshHUD(){
+  const lvl=gCurrentLevel();
+  document.getElementById('gLevelIcon').textContent=lvl.icon;
+  document.getElementById('gLevelName').textContent=lvl.name;
+  document.getElementById('gLevelSub').textContent='Niveau '+(LEVELS.indexOf(lvl)+1);
+  const pct=Math.min(100,Math.round((G.xp-lvl.min)/(lvl.max-lvl.min)*100));
+  document.getElementById('gXPFill').style.width=pct+'%';
+  document.getElementById('gXPLabel').textContent=G.xp+' / '+lvl.max;
+  document.getElementById('gSideXP').textContent=G.xp+' pts';
+  document.getElementById('gSideFill').style.width=Math.min(100,G.xp/lvl.max*100)+'%';
+  // skills
+  const maxSk=100;
+  ['moy','med','dia'].forEach(sk=>{
+    const fill=document.getElementById('sk'+sk.charAt(0).toUpperCase()+sk.slice(1));
+    const val=document.getElementById('sk'+sk.charAt(0).toUpperCase()+sk.slice(1)+'V');
+    if(fill){fill.style.width=Math.min(100,G.skills[sk]/maxSk*100)+'%';}
+    if(val){val.textContent=G.skills[sk];}
+  });
+  // badges
+  ['moy','med','dia','quiz','all'].forEach(b=>{
+    const el=document.getElementById('badge-'+b);
+    if(el){el.classList.toggle('unlocked',G.badges[b]);}
+  });
+  refreshTrophies();
+}
+
+function gHUDtoggle(){
+  const hud=document.getElementById('gHUD');
+  const btn=document.getElementById('gHUD-toggle');
+  const h=hud.classList.toggle('hud-hidden');
+  btn.classList.toggle('hud-hidden',h);
+  btn.textContent=h?'◀':'▶';
+}
+
+/* ══════════════════════════════════════════════
+   TOASTS
+══════════════════════════════════════════════ */
+function gToast(msg,cls=''){
+  const c=document.getElementById('gToastContainer');
+  const t=document.createElement('div');
+  t.className='g-toast'+(cls?' '+cls:'');
+  t.textContent=msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(),3000);
+}
+
+/* ══════════════════════════════════════════════
+   MODE
+══════════════════════════════════════════════ */
+function gSetMode(mode,el){
+  G.mode=mode;
+  document.querySelectorAll('.g-mode-btn').forEach(b=>b.classList.remove('gm-active'));
+  el.classList.add('gm-active');
+  const msgs={easy:'🟢 Mode Guidé — indices disponibles',normal:'🟡 Mode Normal activé',hard:'🔴 Mode Expert — XP ×2 !'};
+  gToast(msgs[mode]||'',mode==='hard'?'toast-ko':mode==='easy'?'toast-ok':'');
+  saveG();
+}
+
+/* ══════════════════════════════════════════════
+   CHALLENGES
+══════════════════════════════════════════════ */
+const _challengeDone={};
+function gChallenge(id,btn,correct,explanation){
+  if(_challengeDone[id])return;
+  _challengeDone[id]=true;
+  const container=btn.closest('.g-challenge-opts');
+  container.querySelectorAll('.g-copt').forEach(b=>{b.disabled=true;});
+  btn.classList.add(correct?'gc-ok':'gc-ko');
+  const fb=document.getElementById('gcf-'+id);
+  if(fb){
+    fb.classList.add('show');
+    if(correct){
+      fb.innerHTML='<span style="color:var(--teal);">✅ Parfait ! '+explanation+'</span>';
+      const skillMap={s1:'moy',s2:'med',s2b:'med',s3:'dia'};
+      const sk=skillMap[id];
+      const xpMap={s1:15,s2:15,s2b:20,s3:15};
+      gAddXP(xpMap[id]||10,sk);
+      showSuccess('✅ BRAVO !');
+      triggerConfetti();
+    } else {
+      fb.innerHTML='<span style="color:var(--rose);">❌ Pas tout à fait… </span><span style="color:var(--amber);">'+explanation+'</span>';
+      gToast('Pas cette fois… Retente !','toast-ko');
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════
+   SUCCESS OVERLAY + CONFETTI
+══════════════════════════════════════════════ */
+function showSuccess(txt='🏆 BRAVO !'){
+  const ov=document.getElementById('successOverlay');
+  const tx=document.getElementById('successText');
+  tx.textContent=txt;
+  ov.classList.add('show');
+  setTimeout(()=>ov.classList.remove('show'),1800);
+}
+
+function triggerConfetti(){
+  const canvas=document.getElementById('confettiCanvas');
+  canvas.style.display='block';
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const pieces=[];
+  const colors=['#a07dff','#5eb8ff','#3fffd2','#ffbe3d','#ff6b8a','#a8ff6e'];
+  for(let i=0;i<120;i++){
+    pieces.push({x:Math.random()*canvas.width,y:-10,vx:(Math.random()-0.5)*4,vy:Math.random()*5+2,color:colors[Math.floor(Math.random()*colors.length)],size:Math.random()*8+4,rot:Math.random()*360,vrot:(Math.random()-0.5)*8});
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vrot;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+      ctx.restore();
+    });
+    frame++;
+    if(frame<90)requestAnimationFrame(draw);
+    else{ctx.clearRect(0,0,canvas.width,canvas.height);canvas.style.display='none';}
+  }
+  draw();
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 1 : MOYENNE ANIMATIONS
+══════════════════════════════════════════════ */
+let moyStep=0;
+function animateMoyenne(){
+  const notes=document.querySelectorAll('#notesDisplay .sort-val');
+  const stepsDiv=document.getElementById('moyenneSteps');
+  stepsDiv.classList.add('on');
+  stepsDiv.style.display='block';
+  notes.forEach((n,i)=>{setTimeout(()=>{n.classList.add('sorted');},i*150);});
+  setTimeout(()=>{document.getElementById('step1').style.display='block';},1000);
+  setTimeout(()=>{document.getElementById('step2').style.display='block';},1600);
+  setTimeout(()=>{document.getElementById('step3').style.display='block';},2200);
+  setTimeout(()=>{document.getElementById('step4').style.display='block';},2800);
+  setTimeout(()=>{document.getElementById('step5').style.display='block';gAddXP(10,'moy');},3400);
+}
+function resetMoyenne(){
+  document.querySelectorAll('#notesDisplay .sort-val').forEach(n=>n.classList.remove('sorted'));
+  ['step1','step2','step3','step4','step5'].forEach(id=>{document.getElementById(id).style.display='none';});
+  document.getElementById('moyenneSteps').style.display='none';
+}
+
+/* Calculateur */
+function calcMoyenne(){
+  const raw=document.getElementById('moyInput').value;
+  const vals=raw.split(/[\s,;]+/).map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+  if(vals.length===0){gToast('Entre des valeurs valides !','toast-ko');return;}
+  const sum=vals.reduce((a,b)=>a+b,0);
+  const avg=sum/vals.length;
+  document.getElementById('moyResult').style.display='block';
+  document.getElementById('moyResultVal').textContent='Moyenne = '+Math.round(avg*100)/100;
+  document.getElementById('moyStepsDetail').innerHTML=
+    '<div>Valeurs : <span style="color:var(--sky);">'+vals.join(' + ')+'</span></div>'+
+    '<div>Somme : <span style="color:var(--violet);">'+Math.round(sum*100)/100+'</span></div>'+
+    '<div>Nombre de valeurs : <span style="color:var(--teal);">'+vals.length+'</span></div>'+
+    '<div>Moyenne : '+Math.round(sum*100)/100+' ÷ '+vals.length+' = <span style="color:var(--lime);font-size:16px;font-weight:800;">'+Math.round(avg*100)/100+'</span></div>';
+  gAddXP(5,'moy');
+}
+function resetCalc(){
+  document.getElementById('moyInput').value='';
+  document.getElementById('moyResult').style.display='none';
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 2 : MÉDIANE SORT ANIMATION
+══════════════════════════════════════════════ */
+function sortAndHighlightMedian(containerId, isPair){
+  const container=document.getElementById(containerId);
+  const cells=Array.from(container.querySelectorAll('.sort-val'));
+  const vals=cells.map(c=>parseInt(c.dataset.val)).sort((a,b)=>a-b);
+  // Rebuild DOM in sorted order
+  container.innerHTML='';
+  vals.forEach((v,i)=>{
+    const d=document.createElement('div');
+    d.className='sort-val sorted';
+    d.dataset.val=v;
+    d.textContent=v;
+    container.appendChild(d);
+  });
+  // Highlight median
+  setTimeout(()=>{
+    const sorted=Array.from(container.querySelectorAll('.sort-val'));
+    if(!isPair){
+      const midIdx=Math.floor(vals.length/2);
+      sorted[midIdx].classList.add('median');
+    } else {
+      const m1=vals.length/2-1;
+      const m2=vals.length/2;
+      sorted[m1].classList.add('median');
+      sorted[m2].classList.add('median');
+    }
+    const resId=containerId==='sortContainer1'?'medResult1':'medResult2';
+    document.getElementById(resId).style.display='block';
+    gAddXP(10,'med');
+  },600);
+}
+function resetSort(containerId, origVals){
+  const container=document.getElementById(containerId);
+  container.innerHTML='';
+  origVals.forEach(v=>{
+    const d=document.createElement('div');
+    d.className='sort-val';
+    d.dataset.val=v;
+    d.textContent=v;
+    container.appendChild(d);
+  });
+  const resId=containerId==='sortContainer1'?'medResult1':'medResult2';
+  document.getElementById(resId).style.display='none';
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 3 : PIE CHART INTERACTIF
+══════════════════════════════════════════════ */
+const PIE_DATASETS = [
+  {
+    label:'Jeux vidéo préférés (30 élèves)',
+    items:[
+      {name:'Minecraft',count:9,color:'#a07dff'},
+      {name:'Fortnite',count:7,color:'#5eb8ff'},
+      {name:'FIFA',count:6,color:'#3fffd2'},
+      {name:'Roblox',count:5,color:'#ffbe3d'},
+      {name:'Autres',count:3,color:'#ff6b8a'},
+    ]
+  },
+  {
+    label:'Genres musicaux préférés (40 élèves)',
+    items:[
+      {name:'Rap / Hip-hop',count:14,color:'#a07dff'},
+      {name:'Pop',count:10,color:'#5eb8ff'},
+      {name:'R&B',count:8,color:'#3fffd2'},
+      {name:'Rock',count:5,color:'#ffbe3d'},
+      {name:'Classique',count:3,color:'#ff6b8a'},
+    ]
+  },
+  {
+    label:'Sports pratiqués (50 élèves)',
+    items:[
+      {name:'Football',count:18,color:'#a07dff'},
+      {name:'Basketball',count:12,color:'#5eb8ff'},
+      {name:'Tennis',count:9,color:'#3fffd2'},
+      {name:'Natation',count:7,color:'#ffbe3d'},
+      {name:'Autres',count:4,color:'#ff6b8a'},
+    ]
+  },
+  {
+    label:'Réseaux sociaux préférés (60 élèves)',
+    items:[
+      {name:'TikTok',count:22,color:'#a07dff'},
+      {name:'Instagram',count:16,color:'#5eb8ff'},
+      {name:'YouTube',count:14,color:'#3fffd2'},
+      {name:'Snapchat',count:6,color:'#ffbe3d'},
+      {name:'Autres',count:2,color:'#ff6b8a'},
+    ]
+  }
+];
+
+let currentDataset=0;
+let hoverIndex=-1;
+
+function setPieDataset(idx,tabEl){
+  currentDataset=idx;
+  document.querySelectorAll('.pie-tab').forEach(t=>t.classList.remove('active'));
+  tabEl.classList.add('active');
+  renderPie();
+  // NO XP awarded for simply switching datasets
+}
+
+function renderPie(){
+  const ds=PIE_DATASETS[currentDataset];
+  const items=ds.items;
+  const total=items.reduce((a,b)=>a+b.count,0);
+  // Table
+  const tbody=document.getElementById('pieTableBody');
+  tbody.innerHTML='';
+  items.forEach(it=>{
+    const pct=Math.round(it.count/total*100);
+    const angle=Math.round(it.count/total*360);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:${it.color};display:inline-block;flex-shrink:0;"></span>${it.name}</td><td>${it.count}</td><td class="hi">${pct} %</td><td class="pie-angle-col">${angle}°</td>`;
+    tbody.appendChild(tr);
+  });
+  const totalTr=document.createElement('tr');
+  totalTr.className='pie-total';
+  totalTr.innerHTML=`<td>Total</td><td>${total}</td><td>100 %</td><td>360°</td>`;
+  tbody.appendChild(totalTr);
+  // SVG
+  drawPieSVG(items,total);
+  // Legend
+  const leg=document.getElementById('pieLegend');
+  leg.innerHTML='';
+  items.forEach((it,i)=>{
+    const pct=Math.round(it.count/total*100);
+    const div=document.createElement('div');
+    div.className='pie-leg-item'+(i===hoverIndex?' active':'');
+    div.innerHTML=`<span class="pie-leg-dot" style="background:${it.color};"></span><span class="pie-leg-name">${it.name}</span><span class="pie-leg-pct">${pct}%</span><span class="pie-leg-count">(${it.count})</span>`;
+    div.addEventListener('mouseenter',()=>{hoverIndex=i;renderPie();});
+    div.addEventListener('mouseleave',()=>{hoverIndex=-1;renderPie();document.getElementById('pieHolePct').textContent='—';document.getElementById('pieHoleLbl').textContent='Survole';});
+    leg.appendChild(div);
+  });
+}
+
+function drawPieSVG(items,total){
+  const svg=document.getElementById('pieSVG');
+  svg.innerHTML='';
+  const cx=100,cy=100,r=90,ir=40;
+  let startAngle=-Math.PI/2;
+  items.forEach((it,i)=>{
+    const fraction=it.count/total;
+    const endAngle=startAngle+fraction*2*Math.PI;
+    const isHover=i===hoverIndex;
+    const scale=isHover?1.05:1;
+    const mx=cx+(isHover?Math.cos((startAngle+endAngle)/2)*4:0);
+    const my=cy+(isHover?Math.sin((startAngle+endAngle)/2)*4:0);
+    const x1=mx+r*Math.cos(startAngle),y1=my+r*Math.sin(startAngle);
+    const x2=mx+r*Math.cos(endAngle),y2=my+r*Math.sin(endAngle);
+    const xi1=mx+ir*Math.cos(startAngle),yi1=my+ir*Math.sin(startAngle);
+    const xi2=mx+ir*Math.cos(endAngle),yi2=my+ir*Math.sin(endAngle);
+    const large=fraction>0.5?1:0;
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    const d=`M${xi1},${yi1} L${x1},${y1} A${r},${r} 0 ${large},1 ${x2},${y2} L${xi2},${yi2} A${ir},${ir} 0 ${large},0 ${xi1},${yi1} Z`;
+    path.setAttribute('d',d);
+    path.setAttribute('fill',it.color);
+    path.setAttribute('opacity',isHover?'1':'0.85');
+    path.setAttribute('stroke','#09090f');
+    path.setAttribute('stroke-width','1.5');
+    path.style.cursor='pointer';
+    path.style.transition='all .2s';
+    const pct=Math.round(fraction*100);
+    path.addEventListener('mouseenter',()=>{
+      hoverIndex=i;
+      document.getElementById('pieHolePct').textContent=pct+'%';
+      document.getElementById('pieHoleLbl').textContent=it.name;
+      renderPie();
+    });
+    path.addEventListener('mouseleave',()=>{
+      hoverIndex=-1;
+      document.getElementById('pieHolePct').textContent='—';
+      document.getElementById('pieHoleLbl').textContent='Survole';
+      renderPie();
+    });
+    svg.appendChild(path);
+    startAngle=endAngle;
+  });
+}
+
+/* ══════════════════════════════════════════════
+   EXERCICES CORRECTIONS
+══════════════════════════════════════════════ */
+function checkEx1(){
+  const sum=parseFloat(document.getElementById('ex1sum').value);
+  const moy=parseFloat(document.getElementById('ex1moy').value);
+  const okSum=sum===65;
+  const okMoy=Math.abs(moy-13)<0.1;
+  document.getElementById('ex1sum').className='calc-input '+(okSum?'ok':'ko');
+  document.getElementById('ex1moy').className='calc-input '+(okMoy?'ok':'ko');
+  document.getElementById('ex1corr').classList.add('on');
+  if(okSum&&okMoy){gAddXP(20,'moy');showSuccess('✅ PARFAIT !');triggerConfetti();}
+  else gToast('Vérifie tes calculs…','toast-ko');
+}
+
+function checkEx2(){
+  const tri=document.getElementById('ex2tri').value.replace(/\s/g,'');
+  const med=parseFloat(document.getElementById('ex2med').value);
+  const okTri=tri==='13,14,14,15,15,16,16,17,18';
+  const okMed=med===15;
+  document.getElementById('ex2tri').className='calc-input '+(okTri?'ok':'ko');
+  document.getElementById('ex2med').className='calc-input '+(okMed?'ok':'ko');
+  document.getElementById('ex2corr').classList.add('on');
+  if(okTri&&okMed){gAddXP(20,'med');showSuccess('✅ BRAVO !');triggerConfetti();}
+  else gToast('Encore un effort !','toast-ko');
+}
+
+function checkEx3(){
+  const rows=document.querySelectorAll('#ex3table tbody tr[data-ans]');
+  const inputs=document.querySelectorAll('#ex3table tbody tr td input[data-ans]');
+  let allOk=true;
+  inputs.forEach(inp=>{
+    const ans=parseInt(inp.dataset.ans);
+    const val=parseInt(inp.value);
+    const ok=val===ans;
+    inp.className='calc-input '+(ok?'ok':'ko');
+    if(!ok)allOk=false;
+  });
+  document.getElementById('ex3corr').classList.add('on');
+  if(allOk){gAddXP(25,'dia');showSuccess('💯 EXCELLENT !');triggerConfetti();}
+  else gToast('Certains angles sont incorrects…','toast-ko');
+}
+
+function tgl(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('on');
+}
+
+/* ══════════════════════════════════════════════
+   CONTRÔLE BLANC
+══════════════════════════════════════════════ */
+const CTRL_QUESTIONS=[
+  {q:"Cinq élèves ont eu les notes suivantes : 10, 12, 14, 8, 16. Quelle est leur moyenne ?",opts:["10","12","13","11"],ans:1,exp:"(10+12+14+8+16)÷5 = 60÷5 = 12",skill:'moy'},
+  {q:"Une série de 7 valeurs triées est : 3, 5, 7, 9, 11, 13, 15. Quelle est la médiane ?",opts:["7","9","11","10"],ans:1,exp:"7 valeurs (impair) → position (7+1)/2 = 4ème valeur = 9",skill:'med'},
+  {q:"Dans un diagramme circulaire, une catégorie représente 25% du total. Quel est son angle ?",opts:["90°","45°","72°","60°"],ans:0,exp:"25%×360 = 0,25×360 = 90°",skill:'dia'},
+  {q:"Moyenne pondérée : note de 14 (coef 3) et note de 8 (coef 1). Quelle est la moyenne pondérée ?",opts:["11","11,5","12,5","10"],ans:2,exp:"(14×3 + 8×1)÷(3+1) = (42+8)÷4 = 50÷4 = 12,5",skill:'moy'},
+  {q:"Série : 2, 6, 8, 10, 14, 18 (déjà triée). Quelle est la médiane ?",opts:["8","9","10","11"],ans:1,exp:"6 valeurs (pair) → (8+10)÷2 = 18÷2 = 9",skill:'med'},
+  {q:"Sur 60 élèves, 15 aiment le foot. Quelle est la fréquence ?",opts:["20%","25%","30%","15%"],ans:1,exp:"15÷60×100 = 25%",skill:'dia'},
+  {q:"Quelle est la moyenne de : 0, 5, 10, 15, 20 ?",opts:["8","10","12","9"],ans:1,exp:"(0+5+10+15+20)÷5 = 50÷5 = 10",skill:'moy'},
+  {q:"Série : 4, 7, 9, 13 (déjà triée). Quelle est la médiane ?",opts:["7","8","9","10"],ans:1,exp:"4 valeurs (pair) → (7+9)÷2 = 16÷2 = 8",skill:'med'},
+  {q:"Un secteur d'un diagramme circulaire a un angle de 120°. Quelle est sa fréquence ?",opts:["25%","30%","33%","40%"],ans:2,exp:"120÷360×100 = 33,33% ≈ 33%",skill:'dia'},
+  {q:"Une classe a 6 élèves dont les âges sont 13, 13, 14, 14, 15, 15. Quelle est la moyenne ?",opts:["13","14","13,5","14,5"],ans:1,exp:"(13+13+14+14+15+15)÷6 = 84÷6 = 14",skill:'moy'},
+];
+
+let ctrlQuestions=[];
+let ctrlCurrent=0;
+let ctrlAnswers=[];
+let ctrlTimerInterval=null;
+let ctrlSecondsLeft=900;
+let ctrlStartTime=0;
+
+function shuffleArr(arr){return arr.sort(()=>Math.random()-0.5);}
+
+function startCtrl(){
+  ctrlQuestions=[...CTRL_QUESTIONS].sort(()=>Math.random()-0.5);
+  ctrlAnswers=new Array(10).fill(-1);
+  ctrlCurrent=0;
+  ctrlSecondsLeft=900;
+  ctrlStartTime=Date.now();
+  document.getElementById('ctrlStart').style.display='none';
+  document.getElementById('ctrlActive').style.display='block';
+  document.getElementById('ctrlResult').classList.remove('on');
+  startCtrlTimer();
+  renderCtrlQ();
+}
+
+function startCtrlTimer(){
+  clearInterval(ctrlTimerInterval);
+  ctrlTimerInterval=setInterval(()=>{
+    ctrlSecondsLeft--;
+    const m=Math.floor(ctrlSecondsLeft/60);
+    const s=ctrlSecondsLeft%60;
+    document.getElementById('ctrlTimer').textContent=`${m}:${s<10?'0':''}${s}`;
+    if(ctrlSecondsLeft<=0){clearInterval(ctrlTimerInterval);finishCtrl();}
+    if(ctrlSecondsLeft<=120)document.getElementById('ctrlTimer').style.color='var(--rose)';
+  },1000);
+}
+
+function renderCtrlQ(){
+  const q=ctrlQuestions[ctrlCurrent];
+  document.getElementById('ctrlQNum').textContent=`QUESTION ${ctrlCurrent+1} / 10`;
+  document.getElementById('ctrlQStatus').textContent=`Question ${ctrlCurrent+1}/10`;
+  document.getElementById('ctrlQText').textContent=q.q;
+  document.getElementById('ctrlProgressFill').style.width=((ctrlCurrent)/10*100)+'%';
+  const optsDiv=document.getElementById('ctrlQOpts');
+  optsDiv.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='ctrl-opt'+(ctrlAnswers[ctrlCurrent]===i?' selected':'');
+    btn.textContent=opt;
+    btn.addEventListener('click',()=>{
+      ctrlAnswers[ctrlCurrent]=i;
+      renderCtrlQ();
+    });
+    optsDiv.appendChild(btn);
+  });
+  document.getElementById('ctrlPrevBtn').disabled=ctrlCurrent===0;
+  document.getElementById('ctrlNextBtn').textContent=ctrlCurrent===9?'Terminer':'Suivant →';
+}
+
+function ctrlNav(dir){
+  if(dir===1&&ctrlCurrent===9){finishCtrl();return;}
+  ctrlCurrent=Math.max(0,Math.min(9,ctrlCurrent+dir));
+  renderCtrlQ();
+}
+
+function finishCtrl(){
+  clearInterval(ctrlTimerInterval);
+  document.getElementById('ctrlActive').style.display='none';
+  const elapsed=Math.round((Date.now()-ctrlStartTime)/1000);
+  const em=Math.floor(elapsed/60),es=elapsed%60;
+  let score=0;
+  ctrlQuestions.forEach((q,i)=>{if(ctrlAnswers[i]===q.ans)score++;});
+  G.quizScore=score;
+  const pct=score/10;
+  const grade=pct>=0.9?'Excellent ! 🌟':pct>=0.7?'Très Bien ! 🎉':pct>=0.5?'Bien ! 👍':'À retravailler 💪';
+  const gradeColor=pct>=0.7?'var(--teal)':pct>=0.5?'var(--amber)':'var(--rose)';
+  document.getElementById('ctrlScoreBig').textContent=score+'/10';
+  document.getElementById('ctrlGrade').textContent=grade;
+  document.getElementById('ctrlGrade').style.color=gradeColor;
+  document.getElementById('ctrlTime').textContent=`Temps : ${em}m ${es}s`;
+  // Correction détaillée
+  const corrDiv=document.getElementById('ctrlCorrItems');
+  corrDiv.innerHTML='';
+  ctrlQuestions.forEach((q,i)=>{
+    const ok=ctrlAnswers[i]===q.ans;
+    const div=document.createElement('div');
+    div.className='ctrl-corr-item';
+    div.innerHTML=`<div class="ctrl-corr-icon">${ok?'✅':'❌'}</div>
+      <div><div class="ctrl-corr-q">${q.q}</div>
+      <div class="ctrl-corr-a ${ok?'ok':''}">Bonne réponse : ${q.opts[q.ans]} — ${q.exp}</div></div>`;
+    corrDiv.appendChild(div);
+  });
+  document.getElementById('ctrlResult').classList.add('on');
+  // XP
+  gAddXP(score*5+10, score>=7?'moy':null);
+  if(score>=7)showSuccess(score===10?'💯 PARFAIT !':'🎉 SUPER !');
+  if(score>=7)triggerConfetti();
+  gCheckBadges();
+  gRefreshHUD();
+}
+
+function resetCtrl(){
+  clearInterval(ctrlTimerInterval);
+  document.getElementById('ctrlActive').style.display='none';
+  document.getElementById('ctrlResult').classList.remove('on');
+  document.getElementById('ctrlStart').style.display='block';
+}
+
+/* ══════════════════════════════════════════════
+   TROPHÉES
+══════════════════════════════════════════════ */
+const TROPHIES=[
+  {id:'first',icon:'🌟',name:'Premier Pas',rarity:'common',desc:'Premier défi réussi',cond:()=>G.xp>=15},
+  {id:'moy_master',icon:'📊',name:'Maître Moyenne',rarity:'rare',desc:'30+ XP en Moyenne',cond:()=>G.skills.moy>=30},
+  {id:'med_expert',icon:'📐',name:'Expert Médiane',rarity:'rare',desc:'30+ XP en Médiane',cond:()=>G.skills.med>=30},
+  {id:'dia_arch',icon:'🥧',name:'Architecte Données',rarity:'epic',desc:'30+ XP en Diagramme',cond:()=>G.skills.dia>=30},
+  {id:'quiz_champ',icon:'🏆',name:'Champion Quiz',rarity:'epic',desc:'7+/10 au contrôle blanc',cond:()=>G.quizScore>=7},
+  {id:'perfectionist',icon:'💯',name:'Perfectionniste',rarity:'legendary',desc:'10/10 au contrôle blanc',cond:()=>G.quizScore===10},
+  {id:'analyste',icon:'🔬',name:'Analyste Pro',rarity:'epic',desc:'100+ XP total',cond:()=>G.xp>=100},
+  {id:'legend',icon:'⭐',name:'Statisticien Légendaire',rarity:'legendary',desc:'Tous les badges débloqués',cond:()=>Object.values(G.badges).every(Boolean)},
+  {id:'curious',icon:'🧠',name:'Curieux Numérique',rarity:'common',desc:'Avoir calculé une moyenne',cond:()=>G.skills.moy>=5},
+  {id:'speed',icon:'⚡',name:'Rapide',rarity:'rare',desc:'50+ XP',cond:()=>G.xp>=50},
+  {id:'dedicated',icon:'💪',name:'Déterminé',rarity:'common',desc:'25+ XP',cond:()=>G.xp>=25},
+  {id:'senior',icon:'🎓',name:'Étudiant Senior',rarity:'epic',desc:'200+ XP',cond:()=>G.xp>=200},
+];
+
+const RARITY_COLORS={common:'rarity-common',rare:'rarity-rare',epic:'rarity-epic',legendary:'rarity-legendary'};
+
+function refreshTrophies(){
+  const grid=document.getElementById('trophyGrid');
+  if(!grid)return;
+  grid.innerHTML='';
+  TROPHIES.forEach(t=>{
+    const unlocked=t.cond();
+    const div=document.createElement('div');
+    div.className='trophy-card'+(!unlocked?' locked':t.rarity==='legendary'?' legendary':' unlocked');
+    div.innerHTML=`<span class="trophy-icon">${t.icon}</span>
+      <div class="trophy-name">${t.name}</div>
+      <span class="trophy-rarity ${RARITY_COLORS[t.rarity]}">${t.rarity}</span>
+      <div style="font-size:10px;color:var(--muted);margin-top:6px;">${t.desc}</div>`;
+    if(unlocked) div.title='Débloqué !';
+    grid.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   CLASSEMENT (fictif)
+══════════════════════════════════════════════ */
+function buildLeaderboard(){
+  const players=[
+    {rank:4,avatar:'🐺',name:'Chloé',badge:'Analyste',xp:118},
+    {rank:5,avatar:'🦅',name:'Nathan',badge:'Apprenti',xp:95},
+    {rank:6,avatar:'🦋',name:'Léa',badge:'Apprenti',xp:87},
+    {rank:7,avatar:'🐸',name:'Tom',badge:'Novice',xp:64},
+    {rank:8,avatar:'🦊',name:'Mia',badge:'Novice',xp:42},
+  ];
+  const container=document.getElementById('lbRows');
+  if(!container)return;
+  container.innerHTML='';
+  players.forEach(p=>{
+    const div=document.createElement('div');
+    div.className='lb-row';
+    div.innerHTML=`<div class="lb-rank">${p.rank}</div>
+      <div class="lb-avatar">${p.avatar}</div>
+      <div class="lb-name-col">
+        <div class="lb-player-name">${p.name}</div>
+        <div class="lb-player-badge">${p.badge}</div>
+      </div>
+      <div class="lb-xp-col">${p.xp} XP</div>`;
+    container.appendChild(div);
+  });
+}
+
+/* ══════════════════════════════════════════════
+   PDF GENERATION
+══════════════════════════════════════════════ */
+function generatePDF(){
+  const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Fiche de Révision — Statistiques 4ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8f9ff;color:#1a1b2e;padding:40px;max-width:860px;margin:0 auto;}
+.page-header{background:linear-gradient(135deg,#5533bb 0%,#3a20a0 100%);border-radius:20px;padding:36px 40px;color:white;margin-bottom:36px;position:relative;overflow:hidden;}
+.page-header::after{content:'📊';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:80px;opacity:.15;}
+.page-header-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:8px;}
+.page-header h1{font-family:'Instrument Serif',serif;font-size:40px;line-height:1.1;margin-bottom:8px;}
+.page-header h1 em{font-style:italic;opacity:.85;}
+.page-header-sub{font-size:14px;opacity:.75;line-height:1.5;}
+.sections-grid{display:grid;gap:28px;}
+.section-block{background:#ffffff;border-radius:16px;padding:28px 32px;box-shadow:0 2px 12px rgba(85,51,187,.07),0 0 0 1px rgba(85,51,187,.08);}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;font-size:14px;font-weight:800;margin-bottom:14px;flex-shrink:0;}
+.section-title{font-family:'Instrument Serif',serif;font-size:26px;color:#1a1b2e;margin-bottom:6px;}
+.section-sub{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;}
+.formula-box{border-radius:12px;padding:18px 22px;margin:14px 0;text-align:center;}
+.formula-txt{font-size:16px;font-weight:700;line-height:1.6;}
+.steps-list{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.step-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:#f7f8fc;border-radius:10px;}
+.step-num{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;}
+.step-text{font-size:14px;line-height:1.5;color:#1a1b2e;}
+.example-box{border-radius:12px;padding:16px 20px;margin:14px 0;border-left:4px solid;}
+.example-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.tip-box{background:#fffbf0;border:1.5px solid #f0c040;border-radius:12px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;align-items:flex-start;}
+.warn-box{background:#fff5f8;border:1.5px solid #e83060;border-radius:12px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;align-items:flex-start;}
+.tip-icon{font-size:20px;flex-shrink:0;}
+.tip-text{font-size:14px;line-height:1.5;color:#1a1b2e;}
+.mini-calc{font-family:monospace;font-size:13px;color:#333;background:#f0f0f8;border-radius:8px;padding:10px 14px;margin:6px 0;border-left:3px solid #5533bb;}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;border-radius:10px;overflow:hidden;}
+th{background:#f0ecff;padding:10px 14px;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5533bb;}
+td{border-top:1px solid #e8e8f5;padding:10px 14px;text-align:center;}
+tr:nth-child(even) td{background:#faf9ff;}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:20px;}
+.summary-card{background:#f7f8fc;border-radius:12px;padding:16px;border:1.5px solid #e5e7f0;text-align:center;}
+.summary-card-icon{font-size:28px;margin-bottom:8px;}
+.summary-card-title{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5533bb;margin-bottom:6px;}
+.summary-card-formula{font-size:13px;font-weight:700;color:#1a1b2e;line-height:1.5;}
+.footer{text-align:center;color:#9095b8;font-size:12px;margin-top:36px;padding-top:20px;border-top:1px solid #e5e7f0;}
+@media print{body{padding:20px;}  .section-block{box-shadow:none;border:1px solid #e5e7f0;}}
+</style></head><body>
+<div class="page-header">
+  <div class="page-header-eyebrow">👨‍🏫 Cours de Mathématiques de Monsieur Julien · 4ème</div>
+  <h1>Statistiques &amp; <em>Données</em></h1>
+  <div class="page-header-sub">Fiche de révision complète · Moyenne · Médiane · Diagramme circulaire</div>
+</div>
+
+<div class="sections-grid">
+
+<!-- SECTION 1 : MOYENNE -->
+<div class="section-block">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+    <div class="section-num" style="background:#ede8ff;color:#5533bb;">1</div>
+    <div>
+      <div class="section-title">La Moyenne</div>
+      <div class="section-sub" style="color:#5533bb;">Somme ÷ Nombre de valeurs</div>
+    </div>
+  </div>
+  <div class="formula-box" style="background:#ede8ff;border:2px solid #c9bfff;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#5533bb;margin-bottom:8px;">LA FORMULE</div>
+    <div class="formula-txt" style="color:#3a20a0;">
+      Moyenne = <span style="text-decoration:underline;">somme de toutes les valeurs</span>
+    </div>
+    <div class="formula-txt" style="color:#3a20a0;margin-top:4px;">
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;÷ nombre de valeurs
+    </div>
+  </div>
+  <div class="steps-list">
+    <div class="step-item">
+      <div class="step-num" style="background:#ede8ff;color:#5533bb;">1</div>
+      <div class="step-text"><strong>Lister</strong> toutes les valeurs de la série</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:#e0f8f2;color:#006b50;">2</div>
+      <div class="step-text"><strong>Additionner</strong> toutes les valeurs</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num" style="background:#e0f0ff;color:#1565c0;">3</div>
+      <div class="step-text"><strong>Diviser</strong> la somme par le nombre de valeurs</div>
+    </div>
+  </div>
+  <div class="example-box" style="background:#e8f8f2;border-color:#006b50;">
+    <div class="example-title" style="color:#006b50;">📝 Exemple — Notes de Tom : 12, 8, 15, 10, 17, 14</div>
+    <div class="mini-calc">Somme → 12 + 8 + 15 + 10 + 17 + 14 = 76</div>
+    <div class="mini-calc">Nombre de notes → 6</div>
+    <div class="mini-calc" style="border-color:#006b50;background:#d0f5e8;font-weight:700;">Moyenne = 76 ÷ 6 ≈ 12,67 ✅</div>
+  </div>
+  <div style="margin-top:18px;padding-top:16px;border-top:1px solid #e5e7f0;">
+    <div style="font-size:13px;font-weight:700;color:#5533bb;margin-bottom:12px;">📋 Moyenne pondérée (avec coefficients)</div>
+    <div class="steps-list">
+      <div class="step-item"><div class="step-num" style="background:#ede8ff;color:#5533bb;">1</div><div class="step-text">Multiplier chaque note par son coefficient</div></div>
+      <div class="step-item"><div class="step-num" style="background:#e0f8f2;color:#006b50;">2</div><div class="step-text">Additionner tous les résultats</div></div>
+      <div class="step-item"><div class="step-num" style="background:#e0f0ff;color:#1565c0;">3</div><div class="step-text">Diviser par la somme des coefficients</div></div>
+    </div>
+    <div class="example-box" style="background:#fff8e6;border-color:#b06000;">
+      <div class="example-title" style="color:#b06000;">📝 Exemple — Maths 14 (coef 4), Français 12 (coef 3)</div>
+      <div class="mini-calc" style="border-color:#b06000;">(14 × 4) + (12 × 3) = 56 + 36 = 92</div>
+      <div class="mini-calc" style="border-color:#b06000;background:#fff3d0;font-weight:700;">92 ÷ (4 + 3) = 92 ÷ 7 ≈ 13,14 ✅</div>
+    </div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-icon">💡</div>
+    <div class="tip-text"><strong>À savoir :</strong> La moyenne est <strong>sensible aux valeurs extrêmes</strong>. Une très mauvaise note peut faire chuter toute la moyenne !</div>
+  </div>
+</div>
+
+<!-- SECTION 2 : MÉDIANE -->
+<div class="section-block">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+    <div class="section-num" style="background:#fff3e0;color:#b06000;">2</div>
+    <div>
+      <div class="section-title">La Médiane</div>
+      <div class="section-sub" style="color:#b06000;">La valeur du milieu</div>
+    </div>
+  </div>
+  <div class="formula-box" style="background:#fff3e0;border:2px solid #ffcc80;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#b06000;margin-bottom:8px;">DÉFINITION</div>
+    <div class="formula-txt" style="color:#7a4000;">La médiane est la valeur qui partage une série triée en deux moitiés égales.</div>
+    <div style="font-size:13px;color:#b06000;margin-top:8px;">50 % des valeurs sont en dessous ↔ 50 % au dessus</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;">
+    <div class="example-box" style="background:#e0f8f2;border-color:#006b50;">
+      <div class="example-title" style="color:#006b50;">Série IMPAIRE (ex: 7 valeurs)</div>
+      <div class="mini-calc" style="border-color:#006b50;">On prend la valeur centrale</div>
+      <div class="mini-calc" style="border-color:#006b50;">Position = (7+1) ÷ 2 = 4ème</div>
+      <div class="mini-calc" style="background:#d0f5e8;border-color:#006b50;font-weight:700;">→ La 4ème valeur = médiane</div>
+    </div>
+    <div class="example-box" style="background:#e0f0ff;border-color:#1565c0;">
+      <div class="example-title" style="color:#1565c0;">Série PAIRE (ex: 6 valeurs)</div>
+      <div class="mini-calc" style="border-color:#1565c0;">Les 2 valeurs du milieu</div>
+      <div class="mini-calc" style="border-color:#1565c0;">Positions 3 et 4</div>
+      <div class="mini-calc" style="background:#d0e8ff;border-color:#1565c0;font-weight:700;">Médiane = (3ème + 4ème) ÷ 2</div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="tip-icon">⚠️</div>
+    <div class="tip-text"><strong>TOUJOURS</strong> trier la série dans l'ordre croissant avant de chercher la médiane !</div>
+  </div>
+  <div class="example-box" style="background:#fff8e6;border-color:#b06000;margin-top:14px;">
+    <div class="example-title" style="color:#b06000;">📝 Exemple complet — Temps de trajet (min) : 25, 10, 35, 15, 20, 5, 30</div>
+    <div class="mini-calc" style="border-color:#b06000;">Après tri : 5 — 10 — 15 — <strong>20</strong> — 25 — 30 — 35</div>
+    <div class="mini-calc" style="background:#fff3d0;border-color:#b06000;font-weight:700;">7 valeurs (impair) → position 4 → Médiane = 20 min ✅</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-icon">💡</div>
+    <div class="tip-text"><strong>Avantage de la médiane :</strong> Elle n'est pas perturbée par les valeurs très grandes ou très petites. C'est souvent plus "juste" pour représenter un groupe !</div>
+  </div>
+</div>
+
+<!-- SECTION 3 : DIAGRAMME -->
+<div class="section-block">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+    <div class="section-num" style="background:#e0f8f2;color:#006b50;">3</div>
+    <div>
+      <div class="section-title">Diagramme Circulaire</div>
+      <div class="section-sub" style="color:#006b50;">Représenter des données en parts</div>
+    </div>
+  </div>
+  <div class="formula-box" style="background:#e0f8f2;border:2px solid #80e8cc;">
+    <div style="font-size:12px;font-weight:700;letter-spacing:2px;color:#006b50;margin-bottom:8px;">LA FORMULE DE L'ANGLE</div>
+    <div class="formula-txt" style="color:#004d38;">
+      Angle (°) = effectif ÷ total × 360
+    </div>
+  </div>
+  <div class="steps-list">
+    <div class="step-item"><div class="step-num" style="background:#e0f8f2;color:#006b50;">1</div><div class="step-text"><strong>Calculer le total</strong> de tous les effectifs</div></div>
+    <div class="step-item"><div class="step-num" style="background:#ede8ff;color:#5533bb;">2</div><div class="step-text"><strong>Calculer la fréquence</strong> : effectif ÷ total × 100 (en %)</div></div>
+    <div class="step-item"><div class="step-num" style="background:#fff3e0;color:#b06000;">3</div><div class="step-text"><strong>Calculer l'angle</strong> : effectif ÷ total × 360°</div></div>
+    <div class="step-item"><div class="step-num" style="background:#e0f0ff;color:#1565c0;">4</div><div class="step-text"><strong>Tracer</strong> les secteurs avec un rapporteur</div></div>
+  </div>
+  <div class="example-box" style="background:#e0f8f2;border-color:#006b50;margin-top:8px;">
+    <div class="example-title" style="color:#006b50;">📝 Exemple — 30 élèves, jeux préférés</div>
+    <table>
+      <tr><th>Jeu</th><th>Effectif</th><th>Calcul</th><th>Angle</th></tr>
+      <tr><td>Minecraft</td><td>9</td><td>9÷30×360</td><td><strong>108°</strong></td></tr>
+      <tr><td>Fortnite</td><td>7</td><td>7÷30×360</td><td><strong>84°</strong></td></tr>
+      <tr><td>FIFA</td><td>6</td><td>6÷30×360</td><td><strong>72°</strong></td></tr>
+      <tr><td>Roblox</td><td>5</td><td>5÷30×360</td><td><strong>60°</strong></td></tr>
+      <tr><td>Autres</td><td>3</td><td>3÷30×360</td><td><strong>36°</strong></td></tr>
+      <tr style="font-weight:700;background:#c8f5e8;"><td>Total</td><td>30</td><td>—</td><td>360°</td></tr>
+    </table>
+  </div>
+  <div class="warn-box">
+    <div class="tip-icon">⚠️</div>
+    <div class="tip-text"><strong>Vérification :</strong> La somme de tous les angles doit toujours être égale à <strong>360°</strong> !</div>
+  </div>
+</div>
+
+<!-- RÉSUMÉ FLASH -->
+<div class="section-block" style="background:linear-gradient(135deg,#f8f5ff,#f0f8ff);">
+  <div style="text-align:center;margin-bottom:20px;">
+    <div style="font-size:24px;margin-bottom:6px;">⭐</div>
+    <div style="font-family:'Instrument Serif',serif;font-size:22px;color:#1a1b2e;">Résumé Flash</div>
+    <div style="font-size:12px;color:#9095b8;margin-top:4px;">À retenir absolument</div>
+  </div>
+  <div class="summary-grid">
+    <div class="summary-card" style="border-color:#c9bfff;">
+      <div class="summary-card-icon">📊</div>
+      <div class="summary-card-title" style="color:#5533bb;">Moyenne</div>
+      <div class="summary-card-formula">Somme des valeurs<br>÷ nombre de valeurs</div>
+    </div>
+    <div class="summary-card" style="border-color:#ffcc80;">
+      <div class="summary-card-icon">📐</div>
+      <div class="summary-card-title" style="color:#b06000;">Médiane</div>
+      <div class="summary-card-formula">Trier → valeur du milieu<br>(ou moyenne des 2)</div>
+    </div>
+    <div class="summary-card" style="border-color:#80e8cc;">
+      <div class="summary-card-icon">🥧</div>
+      <div class="summary-card-title" style="color:#006b50;">Diagramme</div>
+      <div class="summary-card-formula">eff ÷ total × 360°<br>somme = 360°</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">Cours de Mathématiques de Monsieur Julien · 4ème · Statistiques · Fiche de révision générée automatiquement</div>
+</body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='fiche_revision_statistiques_4eme.html';
+  a.click();
+  gToast('📥 Fiche téléchargée !','toast-ok');
+}
+
+function generateMindmap(){
+  const html=`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<title>Carte Mentale — Statistiques 4ème</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:#fffdf5;padding:24px;min-height:100vh;}
+.page{max-width:900px;margin:0 auto;background:white;border-radius:24px;padding:32px;box-shadow:0 4px 40px rgba(0,0,0,.08);border:3px solid #f0e8ff;}
+/* TITLE */
+.main-title{text-align:center;margin-bottom:28px;position:relative;}
+.main-title-inner{display:inline-block;background:linear-gradient(135deg,#7c3aed,#4f46e5);border-radius:20px;padding:16px 36px;box-shadow:4px 4px 0 #4a20b0;}
+.main-title-sub{font-size:13px;font-weight:700;color:white;opacity:.8;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.main-title-text{font-size:32px;font-weight:900;color:white;line-height:1;}
+.main-title-class{display:inline-block;background:rgba(255,255,255,.2);border-radius:8px;padding:3px 12px;font-size:13px;color:white;font-weight:700;margin-top:6px;}
+/* deco corner items */
+.deco{position:absolute;font-size:28px;}
+/* GRID */
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+/* SECTION CARD */
+.scard{border-radius:18px;padding:22px 22px 18px;border:2.5px solid;position:relative;overflow:visible;}
+.scard-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.scard-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;flex-shrink:0;box-shadow:2px 2px 0 rgba(0,0,0,.12);}
+.scard-title{font-size:19px;font-weight:900;line-height:1.1;}
+.scard-emoji{position:absolute;top:-14px;right:14px;font-size:28px;filter:drop-shadow(1px 2px 4px rgba(0,0,0,.15));}
+/* FORMULA BOX inside card */
+.formula-pill{border-radius:12px;padding:12px 16px;margin:10px 0;border:2px dashed;text-align:center;}
+.formula-pill-label{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.formula-pill-text{font-size:15px;font-weight:800;line-height:1.4;}
+/* STEPS inside card */
+.mini-steps{display:flex;flex-direction:column;gap:7px;margin:10px 0;}
+.mini-step{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:700;}
+.mini-step-num{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;}
+/* EXAMPLE box */
+.mini-ex{border-radius:12px;padding:10px 14px;margin:10px 0;font-size:12px;font-weight:700;line-height:1.6;}
+.mini-ex-title{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;margin-bottom:6px;}
+/* TIP bubble */
+.bubble-tip{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12px;font-weight:700;line-height:1.5;display:flex;gap:8px;align-items:flex-start;}
+/* WARN bubble */
+.bubble-warn{border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12px;font-weight:700;line-height:1.5;display:flex;gap:8px;align-items:flex-start;border:2px solid;}
+/* BOTTOM ROW */
+.bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:18px;}
+.mini-card{border-radius:14px;padding:16px;border:2px solid;text-align:center;}
+.mini-card-icon{font-size:26px;margin-bottom:6px;}
+.mini-card-title{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+.mini-card-content{font-size:13px;font-weight:700;line-height:1.5;}
+/* DOODLE elements */
+.doodle-star{display:inline-block;font-size:14px;}
+/* FOOTER */
+.page-footer{text-align:center;margin-top:22px;padding-top:16px;border-top:2px dashed #e8e0ff;font-size:12px;font-weight:700;color:#9090c0;display:flex;align-items:center;justify-content:center;gap:8px;}
+@media print{body{padding:0;}  .page{box-shadow:none;border:none;}}
+</style></head><body>
+<div class="page">
+
+<!-- TITLE -->
+<div class="main-title">
+  <span class="deco" style="top:-10px;left:20px;">✏️</span>
+  <span class="deco" style="top:-10px;right:20px;">🌟</span>
+  <div class="main-title-inner">
+    <div class="main-title-sub">👨‍🏫 M. Julien · Maths 4ème</div>
+    <div class="main-title-text">📊 STATISTIQUES</div>
+    <div class="main-title-class">Carte Mentale — À garder !</div>
+  </div>
+  <span class="deco" style="bottom:-10px;left:60px;">🧮</span>
+  <span class="deco" style="bottom:-10px;right:60px;">🎯</span>
+</div>
+
+<!-- MAIN CARDS GRID -->
+<div class="cards-grid">
+
+  <!-- CARD 1 : MOYENNE -->
+  <div class="scard" style="background:#f5f0ff;border-color:#c4a8ff;">
+    <div class="scard-emoji">📊</div>
+    <div class="scard-header">
+      <div class="scard-num" style="background:#7c3aed;color:white;">1</div>
+      <div class="scard-title" style="color:#5b21b6;">La MOYENNE</div>
+    </div>
+    <div class="formula-pill" style="background:#ede8ff;border-color:#a78bfa;">
+      <div class="formula-pill-label" style="color:#7c3aed;">🔑 FORMULE</div>
+      <div class="formula-pill-text" style="color:#4c1d95;">
+        Somme des valeurs<br>÷ nombre de valeurs
+      </div>
+    </div>
+    <div class="mini-steps">
+      <div class="mini-step" style="background:#ede8ff;">
+        <div class="mini-step-num" style="background:#7c3aed;color:white;">1</div>
+        <span>On <strong>additionne</strong> toutes les valeurs</span>
+      </div>
+      <div class="mini-step" style="background:#e8e4ff;">
+        <div class="mini-step-num" style="background:#5b21b6;color:white;">2</div>
+        <span>On <strong>divise</strong> par le nombre de valeurs</span>
+      </div>
+    </div>
+    <div class="mini-ex" style="background:#d8f5e8;border-left:3px solid #22c55e;">
+      <div class="mini-ex-title" style="color:#166534;">📝 Exemple :</div>
+      Notes : 10 — 12 — 14 — 8 — 16<br>
+      Somme = 60 &nbsp; · &nbsp; 5 notes<br>
+      <strong style="color:#166534;">Moyenne = 60 ÷ 5 = 12 ✅</strong>
+    </div>
+    <div class="bubble-tip" style="background:#fef9c3;">
+      <span>💡</span>
+      <span>Avec <strong>coefficients</strong> : note × coef, additionner, puis diviser par la somme des coefs.</span>
+    </div>
+  </div>
+
+  <!-- CARD 2 : MÉDIANE -->
+  <div class="scard" style="background:#fff8e6;border-color:#fcd34d;">
+    <div class="scard-emoji">📐</div>
+    <div class="scard-header">
+      <div class="scard-num" style="background:#d97706;color:white;">2</div>
+      <div class="scard-title" style="color:#92400e;">La MÉDIANE</div>
+    </div>
+    <div class="formula-pill" style="background:#fef3c7;border-color:#fbbf24;">
+      <div class="formula-pill-label" style="color:#b45309;">📌 DÉFINITION</div>
+      <div class="formula-pill-text" style="color:#78350f;">
+        La valeur du <strong>milieu</strong><br>d'une série triée
+      </div>
+    </div>
+    <div class="mini-steps">
+      <div class="mini-step" style="background:#fef3c7;">
+        <div class="mini-step-num" style="background:#d97706;color:white;">1</div>
+        <span>⚠️ <strong>Trier</strong> d'abord dans l'ordre croissant !</span>
+      </div>
+      <div class="mini-step" style="background:#fde68a;">
+        <div class="mini-step-num" style="background:#b45309;color:white;">2</div>
+        <span><strong>Impair</strong> → prendre la valeur centrale</span>
+      </div>
+      <div class="mini-step" style="background:#fef3c7;">
+        <div class="mini-step-num" style="background:#92400e;color:white;">3</div>
+        <span><strong>Pair</strong> → faire la moyenne des 2 du milieu</span>
+      </div>
+    </div>
+    <div class="mini-ex" style="background:#dcfce7;border-left:3px solid #16a34a;">
+      <div class="mini-ex-title" style="color:#166534;">📝 Exemple impair (7 valeurs) :</div>
+      Après tri : 5 — 10 — 15 — <strong style="color:#b45309;font-size:14px;">20</strong> — 25 — 30 — 35<br>
+      Position centrale : (7+1)÷2 = <strong>4ème</strong><br>
+      <strong style="color:#166534;">Médiane = 20 ✅</strong>
+    </div>
+    <div class="mini-ex" style="background:#dbeafe;border-left:3px solid #2563eb;">
+      <div class="mini-ex-title" style="color:#1e40af;">📝 Exemple pair (6 valeurs) :</div>
+      Après tri : 4 — 8 — <strong style="color:#d97706;">11</strong> — <strong style="color:#d97706;">15</strong> — 20 — 28<br>
+      <strong style="color:#1e40af;">Médiane = (11+15)÷2 = 13 ✅</strong>
+    </div>
+  </div>
+
+  <!-- CARD 3 : DIAGRAMME -->
+  <div class="scard" style="background:#f0fdf4;border-color:#86efac;">
+    <div class="scard-emoji">🥧</div>
+    <div class="scard-header">
+      <div class="scard-num" style="background:#16a34a;color:white;">3</div>
+      <div class="scard-title" style="color:#166534;">Diagramme CIRCULAIRE</div>
+    </div>
+    <div class="formula-pill" style="background:#dcfce7;border-color:#4ade80;">
+      <div class="formula-pill-label" style="color:#15803d;">🔑 FORMULE</div>
+      <div class="formula-pill-text" style="color:#14532d;">
+        Angle = effectif ÷ total × 360°
+      </div>
+    </div>
+    <div class="mini-steps">
+      <div class="mini-step" style="background:#dcfce7;">
+        <div class="mini-step-num" style="background:#16a34a;color:white;">1</div>
+        <span>Calculer le <strong>total</strong></span>
+      </div>
+      <div class="mini-step" style="background:#bbf7d0;">
+        <div class="mini-step-num" style="background:#15803d;color:white;">2</div>
+        <span>Calculer la <strong>fréquence</strong> en % pour chaque part</span>
+      </div>
+      <div class="mini-step" style="background:#dcfce7;">
+        <div class="mini-step-num" style="background:#14532d;color:white;">3</div>
+        <span>Calculer l'<strong>angle</strong> de chaque secteur</span>
+      </div>
+    </div>
+    <div class="mini-ex" style="background:#fef3c7;border-left:3px solid #d97706;">
+      <div class="mini-ex-title" style="color:#b45309;">📝 Exemple (30 élèves) :</div>
+      Minecraft : 9 élèves<br>
+      Angle = 9 ÷ 30 × 360 = <strong style="color:#166534;">108°</strong><br>
+      Fréquence = 9 ÷ 30 × 100 = <strong style="color:#166534;">30 %</strong>
+    </div>
+    <div class="bubble-warn" style="background:#fff5f5;border-color:#f87171;">
+      <span>⚠️</span>
+      <span>La somme de tous les angles doit toujours faire <strong>360° !</strong></span>
+    </div>
+  </div>
+
+  <!-- CARD 4 : COMPARAISON -->
+  <div class="scard" style="background:#f0f4ff;border-color:#a5b4fc;">
+    <div class="scard-emoji">🧠</div>
+    <div class="scard-header">
+      <div class="scard-num" style="background:#4f46e5;color:white;">4</div>
+      <div class="scard-title" style="color:#3730a3;">Moyenne vs Médiane</div>
+    </div>
+    <div style="font-size:12px;font-weight:700;color:#6366f1;margin-bottom:10px;">Quand utiliser laquelle ?</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:#ede8ff;border-radius:10px;padding:10px 12px;border-left:3px solid #7c3aed;">
+        <div style="font-size:11px;font-weight:800;color:#5b21b6;margin-bottom:4px;">📊 MOYENNE</div>
+        <div style="font-size:12px;font-weight:700;color:#1a1b2e;">Pour des données <strong>régulières</strong>, sans valeurs extrêmes.</div>
+        <div style="font-size:11px;color:#6366f1;margin-top:3px;">Ex: notes de classe habituelles</div>
+      </div>
+      <div style="background:#fef9c3;border-radius:10px;padding:10px 12px;border-left:3px solid #d97706;">
+        <div style="font-size:11px;font-weight:800;color:#b45309;margin-bottom:4px;">📐 MÉDIANE</div>
+        <div style="font-size:12px;font-weight:700;color:#1a1b2e;">Quand il y a des valeurs <strong>très grandes ou très petites</strong>.</div>
+        <div style="font-size:11px;color:#d97706;margin-top:3px;">Ex: salaires (PDG vs employés)</div>
+      </div>
+    </div>
+    <div class="mini-ex" style="background:#ffe4e6;border-left:3px solid #e11d48;margin-top:10px;">
+      <div class="mini-ex-title" style="color:#9f1239;">🏠 Exemple réel :</div>
+      10 personnes à 1 500€ + 1 PDG à 50 000€<br>
+      Moyenne ≈ 5 954€ ← <strong>trompeuse !</strong><br>
+      Médiane = 1 500€ ← <strong>plus honnête 👍</strong>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM SUMMARY ROW -->
+<div class="bottom-row">
+  <div class="mini-card" style="background:#fdf4ff;border-color:#d8b4fe;">
+    <div class="mini-card-icon">⭐</div>
+    <div class="mini-card-title" style="color:#7c3aed;">À retenir</div>
+    <div class="mini-card-content">
+      Toujours <strong>trier</strong> avant médiane<br><br>
+      Vérifier <strong>360°</strong> pour camembert<br><br>
+      La moyenne dépend des <strong>extrêmes</strong>
+    </div>
+  </div>
+  <div class="mini-card" style="background:#f0fdf4;border-color:#86efac;">
+    <div class="mini-card-icon">🧮</div>
+    <div class="mini-card-title" style="color:#16a34a;">Formules rapides</div>
+    <div class="mini-card-content">
+      📊 Somme ÷ n<br><br>
+      📐 Valeur centrale<br><br>
+      🥧 eff ÷ total × 360°
+    </div>
+  </div>
+  <div class="mini-card" style="background:#fff8e6;border-color:#fcd34d;">
+    <div class="mini-card-icon">💪</div>
+    <div class="mini-card-title" style="color:#b45309;">Astuces</div>
+    <div class="mini-card-content">
+      Moyenne pondérée :<br>note × coef d'abord !<br><br>
+      Médiane pair :<br>moyenne des 2 milieux
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>✏️</span>
+  <span>Cours de Mathématiques de M. Julien · 4ème · Statistiques</span>
+  <span>🌟</span>
+</div>
+
+</div>
+</body></html>`;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='carte_mentale_statistiques_4eme.html';
+  a.click();
+  gToast('🗺️ Carte mentale téléchargée !','toast-ok');
+}
+
+/* ══════════════════════════════════════════════
+   END SCREEN
+══════════════════════════════════════════════ */
+function gShowEndScreen(){
+  const lvl=gCurrentLevel();
+  const badgeCount=Object.values(G.badges).filter(Boolean).length;
+  document.getElementById('gEndXP').textContent=G.xp+' XP';
+  document.getElementById('gEndLevel').textContent=lvl.name;
+  document.getElementById('gEndBadges').textContent=badgeCount+'/5';
+  const emoji=G.xp>=150?'🏆':G.xp>=50?'🎯':'💪';
+  document.getElementById('gEndEmoji').textContent=emoji;
+  const msgs=['Continue comme ça ! Chaque exercice te rapproche du niveau Expert.','Beau travail ! Encore quelques exercices et tu seras au sommet.','Tu maîtrises les statistiques ! Tu es prêt pour l\'interro 🔥'];
+  document.getElementById('gEndMsg').textContent=G.xp>=150?msgs[2]:G.xp>=50?msgs[1]:msgs[0];
+  document.getElementById('gEndSub').textContent=`${badgeCount} badge(s) · Mode ${G.mode} · Quiz: ${G.quizScore}/10`;
+  const bl=document.getElementById('gEndBadgeList');
+  bl.innerHTML='';
+  [{key:'moy',icon:'📊'},{key:'med',icon:'📐'},{key:'dia',icon:'🥧'},{key:'quiz',icon:'🏆'},{key:'all',icon:'⭐'}].forEach(b=>{
+    const el=document.createElement('div');
+    el.className='g-end-badge';
+    el.style.opacity=G.badges[b.key]?'1':'0.2';
+    el.style.filter=G.badges[b.key]?'none':'grayscale(1)';
+    el.textContent=b.icon;
+    bl.appendChild(el);
+  });
+  document.getElementById('gEndScreen').classList.add('show');
+}
+
+/* ══════════════════════════════════════════════
+   NAV ACTIVE + INTERSECTION OBSERVER
+══════════════════════════════════════════════ */
+const navLinks=document.querySelectorAll('.nlink[href^="#"]');
+const sections=document.querySelectorAll('.section');
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      const id=e.target.id;
+      navLinks.forEach(l=>{
+        l.classList.toggle('on',l.getAttribute('href')==='#'+id);
+      });
+    }
+  });
+},{threshold:0.1});
+sections.forEach(s=>observer.observe(s));
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+(function init(){
+  renderPie();
+  buildLeaderboard();
+  refreshTrophies();
+  gRefreshHUD();
+  setTimeout(()=>{
+    if(G.xp===0) gToast('👋 Bienvenue ! Lance les défis pour gagner de l\'XP.','');
+    else gToast(`Re-bonjour ! Tu as déjà ${G.xp} XP 💪`,'toast-xp');
+  },1000);
+})();
+</script>
+</body>
+</html>
